@@ -1,0 +1,31 @@
+# Large binary model weights & runtimes (use scripts/download_models_cn.py)
+models/
+runtime/
+*.gguf
+*.safetensors
+*.bin
+*.onnx
+*.pt
+*.pth
+*.h5
+
+# Raw private/commercial datasets & copyrighted PDFs (share separately)
+raw_data/
+*.rar
+*.zip
+*.7z
+*.dta
+*.pdf
+*.docx
+
+# Caches, logs, and Python build artifacts
+.cache/
+_tmp_*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.log
+*.part
+.DS_Store
+Thumbs.db

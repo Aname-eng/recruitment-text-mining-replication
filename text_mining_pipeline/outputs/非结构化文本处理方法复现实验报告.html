@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>按作者附录附表2与附表3对齐的非结构化招聘文本复现实验报告</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --ok: #15803d;
+    --warn: #b45309;
+    --danger: #b91c1c;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  .container { max-width: 1340px; margin: 0 auto; padding: 26px 22px 60px; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 26px 30px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 22.5px; }
+  header p { margin: 4px 0; color: #cbd5e1; font-size: 13.5px; }
+  .summary-banner {
+    background: #f0fdf4;
+    border-left: 5px solid var(--ok);
+    padding: 18px 22px;
+    border-radius: 8px;
+    margin-bottom: 22px;
+  }
+  .summary-banner h2 { margin: 0 0 8px; font-size: 17px; color: #166534; }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px 18px;
+  }
+  .kpi .label { font-size: 12px; color: var(--muted); }
+  .kpi .val { font-size: 21px; font-weight: 700; margin: 6px 0 4px; }
+  .kpi .sub { font-size: 12px; color: var(--muted); }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+  h2 { margin: 0 0 12px; font-size: 17.5px; border-bottom: 2px solid #eff6ff; padding-bottom: 8px; }
+  h3 { margin: 14px 0 8px; font-size: 14.5px; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.6px; margin-top: 8px; }
+  th, td { border: 1px solid var(--border); padding: 8px 9px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .table-wrap { overflow-x: auto; }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; }
+  .badge { display: inline-block; padding: 1px 7px; border-radius: 999px; font-size: 11px; font-weight: 600; margin-top: 3px; }
+  .badge-ok { background: #dcfce7; color: #166534; }
+  .badge-warn { background: #fef3c7; color: #92400e; }
+  .badge-blue { background: #dbeafe; color: #1e40af; }
+  .badge-gray { background: #e2e8f0; color: #334155; }
+  .delta-pos { color: var(--ok); font-weight: 600; }
+  .delta-neg { color: var(--danger); font-weight: 600; }
+  .muted { color: var(--muted); }
+  .snippet { margin-top: 6px; font-size: 12px; color: #334155; background: #f8fafc; padding: 6px 8px; border-radius: 4px; }
+  .rewrite-box { white-space: pre-line; font-size: 12px; color: #0f172a; background: #f8fafc; padding: 6px 8px; border-radius: 4px; max-height: 155px; overflow-y: auto; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 10px; }
+  .controls select, .controls input { padding: 6px 10px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 13px; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 11.6px; }
+  .callout { background: #eff6ff; border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 6px; margin-top: 12px; font-size: 13px; }
+  ul { margin: 6px 0 0 18px; padding: 0; }
+  li { margin-bottom: 5px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>按作者附录附表2与附表3对齐的非结构化招聘文本复现实验报告</h1>
+    <p>对标规范：张星民等（《数量经济技术经济研究》2025.09）在线附录附表2（纯编号任务对齐《大典》主要工作任务）与附表3（62 个中类五类职业与 LDS 二分映射）</p>
+    <p>本地实验配置：阶段一 <code>Qwen2.5-7B-Instruct-Q4_K_M.gguf</code>（llama.cpp Vulkan0 (Intel Arc 140T GPU, ngl=99)）+ 阶段二离线 <code>paraphrase-multilingual-mpnet-base-v2</code> + 《大典（2022年版）》1,636 个标准职业 | 生成时间：2026-11-26 21:43:13</p>
+  </header>
+
+  <div class="summary-banner">
+    <h2>核心实测结果：对齐附表2后，相似度分布显著回落且 0.80 阈值恢复筛选效力，附表3全部 62 个中类均已打通</h2>
+    <ul>
+      <li><strong>附表2 对齐效果（去除共享外壳词后）：</strong>阶段一按附表 2 示范仅输出纯编号工作任务，阶段二《大典》端仅编码“主要工作任务”。方案B 的均值相似度回落至 <strong>0.8019</strong>（区间 0.5440–0.8983），≥0.80 保留率为 <strong>61.1%</strong>（22/36），而跳过阶段一的方案A 均值仅 <strong>0.7110</strong>（≥0.80 保留率 11.1%）。</li>
+      <li><strong>附表3 映射与 LDS 二分口径实测：</strong>附录附表 3 所列 62 个企业相关中类在解析后的 1,636 个职业中覆盖率为 100%（对应 1,599 个标准职业）。在方案B 下，全样本归类为非常规劳动力 <strong>16</strong> 条、常规劳动力 <strong>19</strong> 条、未列入附表3 <strong>1</strong> 条；按 ≥0.80 过滤后为非常规 <strong>10</strong> 条、常规 <strong>12</strong> 条（样本比值 0.833）。</li>
+      <li><strong>跨方案归类一致性：</strong>方案A 与方案B 在具体职业码上一致率为 <strong>8.3%</strong>，汇总到中类码后升至 <strong>27.8%</strong>，汇总到 LDS 二分口径后为 <strong>50.0%</strong>；方案B 与方案C 在 LDS 二分口径上的一致率为 <strong>83.3%</strong>。</li>
+      <li><strong>本地推理耗时：</strong>阶段一 36 条成功率 <strong>100.0%</strong>，平均 <strong>9.52 秒/条</strong>（均值输出 81.1 tokens，速率 8.51 tok/s）；阶段二编码全部 1,636 条纯任务文本耗时 <strong>148.91 秒</strong>。</li>
+    </ul>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="label">方案A 原始职位描述直配</div>
+      <div class="val">0.7110</div>
+      <div class="sub">≥0.80 保留 11.1% · 中位数 0.7160</div>
+    </div>
+    <div class="kpi">
+      <div class="label">方案B 附表2原法（两阶段）</div>
+      <div class="val" style="color:#1d4ed8;">0.8019</div>
+      <div class="sub">≥0.80 保留 61.1% · 较方案A +0.0909</div>
+    </div>
+    <div class="kpi">
+      <div class="label">方案C 岗位名+任务对齐</div>
+      <div class="val" style="color:#0f766e;">0.7950</div>
+      <div class="sub">≥0.80 保留 55.6% · Top1-Top2 间隔 0.0251</div>
+    </div>
+    <div class="kpi">
+      <div class="label">方案B LDS二分（全量 / ≥0.80）</div>
+      <div class="val">16:19 / 10:12</div>
+      <div class="sub">非常规:常规（未列入附表3：1条）</div>
+    </div>
+    <div class="kpi">
+      <div class="label">LDS 二分口径一致率</div>
+      <div class="val">50.0% / 83.3%</div>
+      <div class="sub">A vs B / B vs C</div>
+    </div>
+    <div class="kpi">
+      <div class="label">单条阶段一重写均值耗时</div>
+      <div class="val">9.52 s</div>
+      <div class="sub">1,000 条约 2.6 小时</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>一、三策略消融对比、阈值保留率与 LDS 二分统计</h2>
+    <p class="muted">所有匹配均以《大典(2022)》1,636 个标准职业为候选库，并统一应用附录附表 3 的 62 中类映射表生成五类职业与 LDS 二分标签。</p>
+    <div style="margin:12px 0;"><svg viewBox="0 0 860 290" width="100%" role="img" aria-label="不同余弦相似度阈值下的匹配保留率对比" style="max-width:860px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;">
+<line x1="58" y1="246.0" x2="832" y2="246.0" stroke="#e2e8f0" stroke-dasharray="3,3" />
+<text x="50" y="250.0" text-anchor="end" font-size="11" fill="#64748b">0%</text>
+<line x1="58" y1="204.0" x2="832" y2="204.0" stroke="#e2e8f0" stroke-dasharray="3,3" />
+<text x="50" y="208.0" text-anchor="end" font-size="11" fill="#64748b">20%</text>
+<line x1="58" y1="162.0" x2="832" y2="162.0" stroke="#e2e8f0" stroke-dasharray="3,3" />
+<text x="50" y="166.0" text-anchor="end" font-size="11" fill="#64748b">40%</text>
+<line x1="58" y1="120.0" x2="832" y2="120.0" stroke="#e2e8f0" stroke-dasharray="3,3" />
+<text x="50" y="124.0" text-anchor="end" font-size="11" fill="#64748b">60%</text>
+<line x1="58" y1="78.0" x2="832" y2="78.0" stroke="#e2e8f0" stroke-dasharray="3,3" />
+<text x="50" y="82.0" text-anchor="end" font-size="11" fill="#64748b">80%</text>
+<line x1="58" y1="36.0" x2="832" y2="36.0" stroke="#e2e8f0" stroke-dasharray="3,3" />
+<text x="50" y="40.0" text-anchor="end" font-size="11" fill="#64748b">100%</text>
+<rect x="80.3" y="88.5" width="34.1" height="157.5" fill="#94a3b8" rx="2"><title>方案A：原始职位描述直配（无LLM） | 阈值>=0.65: 75.0%</title></rect>
+<text x="97.3" y="84.5" text-anchor="middle" font-size="9.5" fill="#1e293b">75%</text>
+<rect x="118.4" y="47.7" width="34.1" height="198.3" fill="#2563eb" rx="2"><title>方案B：附表2原法（编号任务 vs 大典任务） | 阈值>=0.65: 94.4%</title></rect>
+<text x="135.4" y="46.0" text-anchor="middle" font-size="9.5" fill="#1e293b">94%</text>
+<rect x="156.4" y="36.0" width="34.1" height="210.0" fill="#0f766e" rx="2"><title>方案C：岗位名+编号任务 vs 职业名+大典任务 | 阈值>=0.65: 100.0%</title></rect>
+<text x="173.5" y="46.0" text-anchor="middle" font-size="9.5" fill="#1e293b">100%</text>
+<text x="135.4" y="274" text-anchor="middle" font-size="11" fill="#334155" font-weight="400">≥0.65</text>
+<rect x="235.1" y="123.5" width="34.1" height="122.5" fill="#94a3b8" rx="2"><title>方案A：原始职位描述直配（无LLM） | 阈值>=0.70: 58.3%</title></rect>
+<text x="252.1" y="119.5" text-anchor="middle" font-size="9.5" fill="#1e293b">58%</text>
+<rect x="273.2" y="59.3" width="34.1" height="186.7" fill="#2563eb" rx="2"><title>方案B：附表2原法（编号任务 vs 大典任务） | 阈值>=0.70: 88.9%</title></rect>
+<text x="290.2" y="55.3" text-anchor="middle" font-size="9.5" fill="#1e293b">89%</text>
+<rect x="311.2" y="53.5" width="34.1" height="192.5" fill="#0f766e" rx="2"><title>方案C：岗位名+编号任务 vs 职业名+大典任务 | 阈值>=0.70: 91.7%</title></rect>
+<text x="328.3" y="49.5" text-anchor="middle" font-size="9.5" fill="#1e293b">92%</text>
+<text x="290.2" y="274" text-anchor="middle" font-size="11" fill="#334155" font-weight="400">≥0.70</text>
+<rect x="389.9" y="187.7" width="34.1" height="58.3" fill="#94a3b8" rx="2"><title>方案A：原始职位描述直配（无LLM） | 阈值>=0.75: 27.8%</title></rect>
+<text x="406.9" y="183.7" text-anchor="middle" font-size="9.5" fill="#1e293b">28%</text>
+<rect x="428.0" y="71.0" width="34.1" height="175.0" fill="#2563eb" rx="2"><title>方案B：附表2原法（编号任务 vs 大典任务） | 阈值>=0.75: 83.3%</title></rect>
+<text x="445.0" y="67.0" text-anchor="middle" font-size="9.5" fill="#1e293b">83%</text>
+<rect x="466.0" y="76.8" width="34.1" height="169.2" fill="#0f766e" rx="2"><title>方案C：岗位名+编号任务 vs 职业名+大典任务 | 阈值>=0.75: 80.6%</title></rect>
+<text x="483.1" y="72.8" text-anchor="middle" font-size="9.5" fill="#1e293b">81%</text>
+<text x="445.0" y="274" text-anchor="middle" font-size="11" fill="#334155" font-weight="400">≥0.75</text>
+<rect x="531.7" y="36" width="136.2" height="210" fill="#eff6ff" opacity="0.7" />
+<rect x="544.7" y="222.7" width="34.1" height="23.3" fill="#94a3b8" rx="2"><title>方案A：原始职位描述直配（无LLM） | 阈值>=0.80: 11.1%</title></rect>
+<text x="561.7" y="218.7" text-anchor="middle" font-size="9.5" fill="#1e293b">11%</text>
+<rect x="582.8" y="117.7" width="34.1" height="128.3" fill="#2563eb" rx="2"><title>方案B：附表2原法（编号任务 vs 大典任务） | 阈值>=0.80: 61.1%</title></rect>
+<text x="599.8" y="113.7" text-anchor="middle" font-size="9.5" fill="#1e293b">61%</text>
+<rect x="620.8" y="129.3" width="34.1" height="116.7" fill="#0f766e" rx="2"><title>方案C：岗位名+编号任务 vs 职业名+大典任务 | 阈值>=0.80: 55.6%</title></rect>
+<text x="637.9" y="125.3" text-anchor="middle" font-size="9.5" fill="#1e293b">56%</text>
+<text x="599.8" y="274" text-anchor="middle" font-size="11" fill="#1d4ed8" font-weight="700">≥0.80 (论文阈值)</text>
+<rect x="699.5" y="234.3" width="34.1" height="11.7" fill="#94a3b8" rx="2"><title>方案A：原始职位描述直配（无LLM） | 阈值>=0.85: 5.6%</title></rect>
+<text x="716.5" y="230.3" text-anchor="middle" font-size="9.5" fill="#1e293b">6%</text>
+<rect x="737.6" y="205.2" width="34.1" height="40.8" fill="#2563eb" rx="2"><title>方案B：附表2原法（编号任务 vs 大典任务） | 阈值>=0.85: 19.4%</title></rect>
+<text x="754.6" y="201.2" text-anchor="middle" font-size="9.5" fill="#1e293b">19%</text>
+<rect x="775.6" y="222.7" width="34.1" height="23.3" fill="#0f766e" rx="2"><title>方案C：岗位名+编号任务 vs 职业名+大典任务 | 阈值>=0.85: 11.1%</title></rect>
+<text x="792.7" y="218.7" text-anchor="middle" font-size="9.5" fill="#1e293b">11%</text>
+<text x="754.6" y="274" text-anchor="middle" font-size="11" fill="#334155" font-weight="400">≥0.85</text>
+<rect x="58" y="10" width="12" height="10" fill="#94a3b8" rx="2" />
+<text x="74" y="19" font-size="10.5" fill="#334155">方案A：原始职位描述直配（无LLM）</text>
+<rect x="320" y="10" width="12" height="10" fill="#2563eb" rx="2" />
+<text x="336" y="19" font-size="10.5" fill="#334155">方案B：附表2原法（编号任务 vs 大典任务）</text>
+<rect x="582" y="10" width="12" height="10" fill="#0f766e" rx="2" />
+<text x="598" y="19" font-size="10.5" fill="#334155">方案C：岗位名+编号任务 vs 职业名+大典任务</text>
+</svg></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>匹配策略</th>
+            <th class="num">均值 Sim</th>
+            <th class="num">中位数 / 区间</th>
+            <th class="num">Top1-Top2 间隔</th>
+            <th class="num">≥0.70</th>
+            <th class="num">≥0.75</th>
+            <th class="num">≥0.80（论文）</th>
+            <th class="num">≥0.85</th>
+            <th class="num">LDS 全量（非常规/常规/未列）</th>
+            <th class="num">LDS ≥0.80（非常规/常规）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>方案A：原始职位描述直配</strong></td>
+            <td class="num">0.7110</td>
+            <td class="num">0.7160（0.57–0.87）</td>
+            <td class="num">0.0224</td>
+            <td class="num">58.3%</td>
+            <td class="num">27.8%</td>
+            <td class="num"><strong>11.1%</strong></td>
+            <td class="num">5.6%</td>
+            <td class="num">9 / 26 / 1</td>
+            <td class="num">1 / 3</td>
+          </tr>
+          <tr style="background:#eff6ff;">
+            <td><strong>方案B：附表2原法（编号任务 vs 大典任务）</strong></td>
+            <td class="num"><strong>0.8019</strong></td>
+            <td class="num">0.8213（0.54–0.90）</td>
+            <td class="num">0.0201</td>
+            <td class="num">88.9%</td>
+            <td class="num">83.3%</td>
+            <td class="num"><strong>61.1%</strong></td>
+            <td class="num">19.4%</td>
+            <td class="num">16 / 19 / 1</td>
+            <td class="num"><strong>10 / 12</strong></td>
+          </tr>
+          <tr>
+            <td><strong>方案C：岗位名+任务 vs 职业名+大典任务</strong></td>
+            <td class="num"><strong>0.7950</strong></td>
+            <td class="num">0.8081（0.67–0.92）</td>
+            <td class="num"><strong>0.0251</strong></td>
+            <td class="num">91.7%</td>
+            <td class="num">80.6%</td>
+            <td class="num"><strong>55.6%</strong></td>
+            <td class="num">11.1%</td>
+            <td class="num">16 / 20 / 0</td>
+            <td class="num">9 / 11</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>二、《大典(2022)》层级核验与算力吞吐实测</h2>
+    <div class="two-col">
+      <div>
+        <h3>1. 《大典》结构核查结果</h3>
+        <p class="muted" style="font-size:12.5px;">经逐项核对，570 页《大典(2022)（社会公示稿）》目录含 79 个中类与 449 个小类；其中 5 个中类（<code>2-99</code> 至 <code>6-99</code>）与 68 个小类（<code>*-99</code>）属于“其他……”空兜底类目，正文未设 4 段具体职业码。实有具体职业全部 <strong>1,636</strong> 条均已完整解析，附录附表 3 列出的 62 个企业经营相关中类 <strong>0 缺失</strong>（覆盖 1,599 个标准职业）。</p>
+        <table>
+          <thead><tr><th>大类代码</th><th>大类名称</th><th class="num">标准职业数</th></tr></thead>
+          <tbody><tr><td>第 1 大类</td><td>党的机关、国家机关、群众团体和社会组织、企事业单位负责人</td><td class='num'>25</td></tr><tr><td>第 2 大类</td><td>专业技术人员</td><td class='num'>489</td></tr><tr><td>第 3 大类</td><td>办事人员和有关人员</td><td class='num'>36</td></tr><tr><td>第 4 大类</td><td>社会生产服务和生活服务人员</td><td class='num'>357</td></tr><tr><td>第 5 大类</td><td>农、林、牧、渔业生产及辅助人员</td><td class='num'>54</td></tr><tr><td>第 6 大类</td><td>生产制造及有关人员</td><td class='num'>670</td></tr><tr><td>第 7 大类</td><td>军队人员</td><td class='num'>4</td></tr><tr><td>第 8 大类</td><td>不便分类的其他从业人员</td><td class='num'>1</td></tr></tbody>
+        </table>
+      </div>
+      <div>
+        <h3>2. 本地推理耗时与扩展测算</h3>
+        <table>
+          <thead><tr><th>指标</th><th class="num">实测数值</th></tr></thead>
+          <tbody>
+            <tr><td>阶段一本地模型与加速后端</td><td class="num">Qwen2.5-7B-Instruct-Q4_K_M.gguf / Vulkan0</td></tr>
+            <tr><td>阶段一 36 条总耗时（含模型加载）</td><td class="num">348.92 秒</td></tr>
+            <tr><td>阶段一平均单条耗时</td><td class="num">9.521 秒/条</td></tr>
+            <tr><td>阶段一平均生成长度 / 有效速率</td><td class="num">81.1 tok / 8.51 tok/s</td></tr>
+            <tr><td>阶段二编码 1,636 条大典纯任务文本</td><td class="num">148.91 秒（CPU）</td></tr>
+            <tr><td>阶段二编码 1,636 条大典职业名+任务</td><td class="num">132.68 秒（CPU）</td></tr>
+            <tr><td>阶段二编码 3 组 × 36 条招聘文本</td><td class="num">6.47 秒（CPU）</td></tr>
+            <tr><td>单机外推：1,000 条 / 653.7 万条阶段一耗时</td><td class="num">2.6 小时 / 720 天</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>三、36 条真实招聘样本逐条明细（含附表3 LDS 二分标签）</h2>
+    <div class="controls">
+      <label>按行业筛选：
+        <select id="indFilter" onchange="filterRows()">
+          <option value="">全部 12 个行业</option>
+          <option value="专用设备制造业">专用设备制造业</option><option value="化学原料和化学制品制造业">化学原料和化学制品制造业</option><option value="医药制造业">医药制造业</option><option value="土木工程建筑业">土木工程建筑业</option><option value="汽车制造业">汽车制造业</option><option value="电力、热力生产和供应业">电力、热力生产和供应业</option><option value="电气机械和器材制造业">电气机械和器材制造业</option><option value="计算机、通信和其他电子设备制造业">计算机、通信和其他电子设备制造业</option><option value="软件和信息技术服务业">软件和信息技术服务业</option><option value="道路运输业">道路运输业</option><option value="零售业">零售业</option><option value="食品制造业">食品制造业</option>
+        </select>
+      </label>
+      <label>按 LDS 分组（方案B）：
+        <select id="ldsFilter" onchange="filterRows()">
+          <option value="">全部</option>
+          <option value="非常规劳动力">非常规劳动力</option>
+          <option value="常规劳动力">常规劳动力</option>
+          <option value="未列入附表3">未列入附表3</option>
+        </select>
+      </label>
+      <label>按 0.80 阈值（方案B）：
+        <select id="passFilter" onchange="filterRows()">
+          <option value="">全部样本</option>
+          <option value="1">仅看 ≥0.80 保留</option>
+          <option value="0">仅看 &lt;0.80 筛除</option>
+        </select>
+      </label>
+      <label>关键词：
+        <input id="kwFilter" type="text" placeholder="搜索岗位/职业/企业..." oninput="filterRows()" />
+      </label>
+      <span id="visibleCount" class="muted" style="font-size:12.5px;"></span>
+    </div>
+    <div class="table-wrap">
+      <table id="detailsTable">
+        <thead>
+          <tr>
+            <th class="num">#</th>
+            <th style="min-width:210px;">原始招聘岗位与描述节选</th>
+            <th style="min-width:230px;">阶段一 Qwen2.5-7B 纯编号任务输出</th>
+            <th style="min-width:155px;">方案A（原始描述直配）</th>
+            <th style="min-width:185px;">方案B（附表2原法 + 附表3标签）</th>
+            <th style="min-width:155px;">方案C（岗位名+任务）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-ind='专用设备制造业' data-pass='1' data-lds='非常规劳动力'><td class='num'>1</td><td><strong>空调结构工程师</strong><br/><small class='muted'>创元科技（000551）· 2022 · 专用设备制造业</small><div class='snippet'>岗位描述  1、非标机械结构、机械零部件的设计、标准件选型、材料选用；  2、整理技术文献,编写技术文档。  3、参与项目方案论证，配合、协助公司其他工程师解决与外观、结构相关的技术问题，校对、审核其他工程师的设计图纸；  4、负责对下一级技术人员的指导、培养，解决其处理不了的问题；  5、解决项目…</div></td><td><div class='rewrite-box'>1. 非标机械结构及零部件的设计；
+2. 标准件选型与材料选用；
+3. 整理技术文献并编写技术文档；
+4. 参与项目方案论证，解决外观、结构相关技术问题；
+5. 指导下级技术人员，解决其技术难题；
+6. 编写技术文件，如规格书、技术条款、性能验收表等；
+7. 参与新品及批量生产的技术指导，使工艺正规化、流程化；
+8. 解决设计、制造、装配、安装、调试过程中的技术问题。</div><small class='muted'>耗时 16.10s</small></td><td><code>4-08-05-07</code> 电子电气产品检验员<br/><small class='muted'>Sim: <strong>0.7172</strong> · 常规劳动力</small></td><td><code>2-02-06-02</code> <strong>化工设计工程技术人员</strong><br/><small class='muted'>Sim: <strong>0.8644</strong> (<span class='delta-pos'>+0.1472</span>)</small><br/><span class='badge badge-blue'>非常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>非常规分析型职业</small></td><td><code>2-02-07-06</code> 模具设计工程技术人员<br/><small class='muted'>Sim: <strong>0.8417</strong> · 非常规劳动力</small></td></tr><tr data-ind='化学原料和化学制品制造业' data-pass='1' data-lds='常规劳动力'><td class='num'>2</td><td><strong>零星采购</strong><br/><small class='muted'>多氟多（002407）· 2022 · 化学原料和化学制品制造业</small><div class='snippet'>岗位条件：1、本科及以上学历，35岁以下，党员优先；2、熟悉办公软件，具有强烈的责任心，吃苦耐劳，工作细致认真；3、2年以上相关工作经验，有良好的沟通和谈判能力，熟悉零星采购流程。 工作内容：1、通过SRM系统和OA平台进行各种需求的提报汇总，受理物资采购需求，根据需求情况进行询比价采购工作；2、负…</div></td><td><div class='rewrite-box'>1. 通过SRM系统和OA平台进行各种需求的提报汇总，受理物资采购需求，根据需求情况进行询比价采购工作；
+2. 负责采购设备价格的监控和反馈；
+3. 和合作方签订买卖合同、服务合同，对合同进行归档整理；
+4. 日常采购数据的分析汇总。</div><small class='muted'>耗时 8.10s</small></td><td><code>4-07-03-07</code> 招聘师<br/><small class='muted'>Sim: <strong>0.5943</strong> · 常规劳动力</small></td><td><code>4-01-01-00</code> <strong>采购员</strong><br/><small class='muted'>Sim: <strong>0.8133</strong> (<span class='delta-pos'>+0.2190</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>常规认知型职业</small></td><td><code>4-01-01-00</code> 采购员<br/><small class='muted'>Sim: <strong>0.7891</strong> · 常规劳动力</small></td></tr><tr data-ind='医药制造业' data-pass='1' data-lds='非常规劳动力'><td class='num'>3</td><td><strong>企划主管/经理</strong><br/><small class='muted'>太极集团（600129）· 2022 · 医药制造业</small><div class='snippet'>岗位职责1、根据战略发展要求，负责企业品牌塑造、宣传文案的策划、创意、撰写和执行，提升品牌市场知名度、美誉度及形象；2、负责项目推广活动的总体策划、落实执行、跟踪及总结工作；3、具有独立撰写公关方案和活动方案的能力；优秀的PPT撰写技巧，具有较强的审美能力；4、有谈判、沟通能力，可跟进企业战略性计划…</div></td><td><div class='rewrite-box'>1. 负责企业品牌塑造、宣传文案的策划、创意、撰写和执行；
+2. 独立撰写公关方案和活动方案；
+3. 跟进企业战略性计划，参与产品筹划、品牌规划、品牌形象建设的策划工作；
+4. 指导完成公司营销推广项目的整体策划创意、设计与提报，为销售工作提供支持；
+5. 组织、策划制定各推广阶段的主题宣传活动。</div><small class='muted'>耗时 11.70s</small></td><td><code>4-07-03-04</code> 企业人力资源管理师<br/><small class='muted'>Sim: <strong>0.7308</strong> · 常规劳动力</small></td><td><code>2-06-07-04</code> <strong>品牌专业人员</strong><br/><small class='muted'>Sim: <strong>0.8087</strong> (<span class='delta-pos'>+0.0779</span>)</small><br/><span class='badge badge-blue'>非常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>非常规互动型职业</small></td><td><code>1-06-01-02</code> 企业经理<br/><small class='muted'>Sim: <strong>0.8110</strong> · 非常规劳动力</small></td></tr><tr data-ind='土木工程建筑业' data-pass='0' data-lds='未列入附表3'><td class='num'>4</td><td><strong>技能 培训中心副校长</strong><br/><small class='muted'>北新路桥（002307）· 2022 · 土木工程建筑业</small><div class='snippet'>1、***本科及以上学历，经济、管理类相关专业；有教师资格证书、人力资源管理师职业资格的优先考虑；2、有培训项目的运作经验，熟悉培训流程，能高效整合培训资源、设计培训方案；3、对工作有高度热情、勇于创新、责任感强、思维敏捷，具有较强的组织、协调、沟通能力及分析问题、解决问题的能力，良好的文字和语言表…</div></td><td><div class='rewrite-box'>1. 整合培训资源并设计培训方案；
+2. 运作培训项目并熟悉培训流程；
+3. 具有较强的组织、协调和沟通能力；
+4. 分析和解决问题的能力强；
+5. 具备良好的文字和语言表达能力。</div><small class='muted'>耗时 6.20s</small></td><td><code>4-07-03-04</code> 企业人力资源管理师<br/><small class='muted'>Sim: <strong>0.5860</strong> · 常规劳动力</small></td><td><code>2-08-04-00</code> <strong>特殊教育教师</strong><br/><small class='muted'>Sim: <strong>0.6697</strong> (<span class='delta-pos'>+0.0837</span>)</small><br/><span class='badge badge-warn'>未列入附表3</span> <span class='badge badge-warn'>&lt;0.80 筛除</span><br/><small class='muted'>未列入附表3（非企业经营/兜底类）</small></td><td><code>2-06-08-04</code> 职业技术实训指导专业人员<br/><small class='muted'>Sim: <strong>0.6693</strong> · 非常规劳动力</small></td></tr><tr data-ind='汽车制造业' data-pass='0' data-lds='非常规劳动力'><td class='num'>5</td><td><strong>财务会计专员</strong><br/><small class='muted'>长源东谷（603950）· 2022 · 汽车制造业</small><div class='snippet'>岗位职责： 1、负责公司全盘账务处理（费用报销、付款入账、销售开票、销售收入核算、成本核算等）； 2、负责所有采购发票挂账、库房业务指导、定期盘点； 3、负责月底结账、增值税所得税等税务申报； 4、负责配合政府各项报表填报、项目申报、配合审计工作等。  岗位要求：   1、制造业3-5年工作经验，大…</div></td><td><div class='rewrite-box'>1. 负责公司全盘账务处理，包括费用报销、付款入账、销售开票、销售收入核算、成本核算等；
+2. 负责所有采购发票挂账、库房业务指导、定期盘点；
+3. 负责月底结账、增值税所得税等税务申报；
+4. 配合政府各项报表填报、项目申报、配合审计工作。</div><small class='muted'>耗时 8.97s</small></td><td><code>1-02-02-00</code> 国家行政机关负责人<br/><small class='muted'>Sim: <strong>0.6911</strong> · 未列入附表3</small></td><td><code>2-06-03-00</code> <strong>会计专业人员</strong><br/><small class='muted'>Sim: <strong>0.7973</strong> (<span class='delta-pos'>+0.1062</span>)</small><br/><span class='badge badge-blue'>非常规劳动力</span> <span class='badge badge-warn'>&lt;0.80 筛除</span><br/><small class='muted'>非常规互动型职业</small></td><td><code>2-06-03-00</code> 会计专业人员<br/><small class='muted'>Sim: <strong>0.8054</strong> · 非常规劳动力</small></td></tr><tr data-ind='电力、热力生产和供应业' data-pass='1' data-lds='非常规劳动力'><td class='num'>6</td><td><strong>劳动定额管理</strong><br/><small class='muted'>三峡能源（600905）· 2022 · 电力、热力生产和供应业</small><div class='snippet'>【岗位职责】   1.负责公司所有产品测时流程和步骤的编制，为产品工时定额提供测定依据；  2.负责核算公司员工工时定额，同时掌握员工实动工时；  3.负责公司所有产品标准工时的编制及工时定额的修订；  4.负责按公司要求及时填报、统计、分析与反馈劳动定额的各类信息，编制各类产品、员工工时台账； 5…</div></td><td><div class='rewrite-box'>1. 负责公司产品测时流程和步骤的编制，为产品工时定额提供测定依据；
+2. 核算公司员工工时定额，掌握员工实动工时；
+3. 编制和修订公司所有产品标准工时及工时定额；
+4. 按公司要求及时填报、统计、分析与反馈劳动定额的各类信息，编制产品和员工工时台账；
+5. 分析劳动定额执行情况，依据分析结果对公司劳动定额进行优化，为年度劳动定额调整做准备；
+6. 根据公司年度经营计划，测算公司年度定额工资，制定年度劳动定额调整方案。</div><small class='muted'>耗时 15.78s</small></td><td><code>4-07-03-04</code> 企业人力资源管理师<br/><small class='muted'>Sim: <strong>0.8586</strong> · 常规劳动力</small></td><td><code>2-02-06-03</code> <strong>化工生产工程技术人员</strong><br/><small class='muted'>Sim: <strong>0.8224</strong> (<span class='delta-neg'>-0.0362</span>)</small><br/><span class='badge badge-blue'>非常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>非常规分析型职业</small></td><td><code>4-07-03-06</code> 劳务外包管理员<br/><small class='muted'>Sim: <strong>0.8317</strong> · 常规劳动力</small></td></tr><tr data-ind='电气机械和器材制造业' data-pass='0' data-lds='非常规劳动力'><td class='num'>7</td><td><strong>电解液工程师</strong><br/><small class='muted'>亿纬锂能（300014）· 2022 · 电气机械和器材制造业</small><div class='snippet'>来自马-克-数-据-官网      工作职责： 1、负责电解液新技术开发，特别是硅阳极电解液技术开发，高电压（LMFP）电解液技术开发、补锂电解液技术开发、天然石墨电解液技术方案开发； 2：负责研究添加剂在正负极反应成膜机理，界面阻抗/稳定性研究； 3：负责新型电解液添加剂、有机溶剂及锂盐量产开发，…</div></td><td><div class='rewrite-box'>1. 负责电解液新技术开发，包括硅阳极电解液、高电压（LMFP）电解液、补锂电解液及天然石墨电解液技术方案开发；
+2. 研究添加剂在正负极反应成膜机理及界面阻抗/稳定性；
+3. 开发新型电解液添加剂、有机溶剂及锂盐，并进行量产、机理分析与电性能研究；
+4. 发展和标准化电解液测试分析方法，更新与新增材料数据库。</div><small class='muted'>耗时 12.61s</small></td><td><code>2-02-12-02</code> 供用电工程技术人员<br/><small class='muted'>Sim: <strong>0.7600</strong> · 非常规劳动力</small></td><td><code>2-02-36-04</code> <strong>日用化工工程技术人员</strong><br/><small class='muted'>Sim: <strong>0.7325</strong> (<span class='delta-neg'>-0.0275</span>)</small><br/><span class='badge badge-blue'>非常规劳动力</span> <span class='badge badge-warn'>&lt;0.80 筛除</span><br/><small class='muted'>非常规分析型职业</small></td><td><code>2-02-09-02</code> 电子元器件工程技术人员<br/><small class='muted'>Sim: <strong>0.7727</strong> · 非常规劳动力</small></td></tr><tr data-ind='计算机、通信和其他电子设备制造业' data-pass='1' data-lds='非常规劳动力'><td class='num'>8</td><td><strong>显示器件产品企划专员北京(J37045)</strong><br/><small class='muted'>京东方A（000725）· 2022 · 计算机、通信和其他电子设备制造业</small><div class='snippet'>岗位职责: 需要具备前瞻性思维，对公司产品进行中长期产品规划，并负责公司新技术推广及产品收益性分析，对于技术有一定要求。 1、制定中长期产品和市场规划，完成新产品的技术规格和可行性进行分析及企划案； 2、开拓新市场，分析TFT-LCD市场和客户的产品、技术发展方向，企划并推动研发部门设计适合市场特点…</div></td><td><div class='rewrite-box'>1. 制定中长期产品和市场规划；
+2. 分析新技术并进行产品收益性分析；
+3. 开拓新市场，推动适合市场特点的产品设计；
+4. 组织客户产品评估，推广客户方案和新产品。</div><small class='muted'>耗时 6.39s</small></td><td><code>4-07-03-04</code> 企业人力资源管理师<br/><small class='muted'>Sim: <strong>0.6828</strong> · 常规劳动力</small></td><td><code>2-06-07-02</code> <strong>市场营销专业人员</strong><br/><small class='muted'>Sim: <strong>0.8983</strong> (<span class='delta-pos'>+0.2155</span>)</small><br/><span class='badge badge-blue'>非常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>非常规互动型职业</small></td><td><code>4-01-02-06</code> 连锁经营管理师<br/><small class='muted'>Sim: <strong>0.7319</strong> · 常规劳动力</small></td></tr><tr data-ind='软件和信息技术服务业' data-pass='0' data-lds='非常规劳动力'><td class='num'>9</td><td><strong>SOC设计工程师</strong><br/><small class='muted'>灿芯股份（688691）· 2022 · 软件和信息技术服务业</small><div class='snippet'>Job Description：
+  Understanding the digital designs(Chip &amp; IP);
+  Designing chip Arch(Including Bus, Clock,  IO_MUX, Power Domain, etc);
+  Writing SD…</div></td><td><div class='rewrite-box'>1. 设计芯片架构（包括总线、时钟、IO_MUX、电源域等）；
+2. 编写SDC和UPF文件；
+3. 运行RTL和门级仿真及回归测试；
+4. 与验证团队、BE团队和FPGA团队协作；
+5. 至少5年数字设计经验。</div><small class='muted'>耗时 8.08s</small></td><td><code>2-02-38-09</code> 集成电路工程技术人员<br/><small class='muted'>Sim: <strong>0.6381</strong> · 非常规劳动力</small></td><td><code>2-02-38-09</code> <strong>集成电路工程技术人员</strong><br/><small class='muted'>Sim: <strong>0.7212</strong> (<span class='delta-pos'>+0.0831</span>)</small><br/><span class='badge badge-blue'>非常规劳动力</span> <span class='badge badge-warn'>&lt;0.80 筛除</span><br/><small class='muted'>非常规分析型职业</small></td><td><code>2-02-10-06</code> 嵌入式系统设计工程技术人员<br/><small class='muted'>Sim: <strong>0.7388</strong> · 非常规劳动力</small></td></tr><tr data-ind='道路运输业' data-pass='1' data-lds='非常规劳动力'><td class='num'>10</td><td><strong>装修技术管理</strong><br/><small class='muted'>东莞控股（000828）· 2022 · 道路运输业</small><div class='snippet'>岗位职责: 1.负责1号线轨道交通装修技术管理、设计管理、合同管理。 2.负责协调处理工程建设过程中与各政府职能部门、各镇街等关于设计方案的外部关系。 3.负责协调与1号线建设公司各部门、各参建单位的内部沟通、工作联系。 4.负责组织1号线建设过程中有关设计、技术方面的考察、交流、会议等。 5.负责…</div></td><td><div class='rewrite-box'>1. 负责轨道交通装修技术管理、设计管理和合同管理；
+2. 协调处理工程建设过程中与政府职能部门及各镇街关于设计方案的外部关系；
+3. 协调与建设公司各部门及参建单位的内部沟通和工作联系；
+4. 组织设计、技术方面的考察、交流和会议；
+5. 审核装修设计文件和技术条件，策划各建设阶段的设计工作，推动工程建设；
+6. 处理往来函件，撰写公文和会议纪要。</div><small class='muted'>耗时 10.86s</small></td><td><code>4-07-03-04</code> 企业人力资源管理师<br/><small class='muted'>Sim: <strong>0.7752</strong> · 常规劳动力</small></td><td><code>2-02-18-02</code> <strong>土木建筑工程技术人员</strong><br/><small class='muted'>Sim: <strong>0.8392</strong> (<span class='delta-pos'>+0.0640</span>)</small><br/><span class='badge badge-blue'>非常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>非常规分析型职业</small></td><td><code>2-02-30-04</code> 项目管理工程技术人员<br/><small class='muted'>Sim: <strong>0.8357</strong> · 非常规劳动力</small></td></tr><tr data-ind='零售业' data-pass='0' data-lds='常规劳动力'><td class='num'>11</td><td><strong>前台接待（茶水员）</strong><br/><small class='muted'>浩物股份（000757）· 2022 · 零售业</small><div class='snippet'>岗位职责：1、 保证有良好的工作热情，负责热情、主动的为客户提供服务。2、 负责客户洽谈区用品和展厅宣传彩页的及时更换和填充。4、 负责客户洽谈区和展厅相关设备的维护,如有损坏及时上报。5、 负责妥善保管客户洽谈区和前台物品,并建立台帐。6、 完成部门负责人交办的相关工作。招聘条件：1、具有良好服务…</div></td><td><div class='rewrite-box'>1. 热情主动地为客户提供服务；
+2. 及时更换和填充客户洽谈区用品及展厅宣传彩页；
+3. 维护客户洽谈区和展厅相关设备，及时上报损坏情况；
+4. 妥善保管客户洽谈区和前台物品，并建立台帐；
+5. 完成部门负责人交办的相关工作。</div><small class='muted'>耗时 8.21s</small></td><td><code>4-04-01-01</code> 信息通信营业员<br/><small class='muted'>Sim: <strong>0.7353</strong> · 常规劳动力</small></td><td><code>4-04-01-01</code> <strong>信息通信营业员</strong><br/><small class='muted'>Sim: <strong>0.7916</strong> (<span class='delta-pos'>+0.0563</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-warn'>&lt;0.80 筛除</span><br/><small class='muted'>常规操作型职业</small></td><td><code>4-01-02-03</code> 商品营业员<br/><small class='muted'>Sim: <strong>0.7509</strong> · 常规劳动力</small></td></tr><tr data-ind='食品制造业' data-pass='1' data-lds='非常规劳动力'><td class='num'>12</td><td><strong>绩效薪酬经理</strong><br/><small class='muted'>仲景食品（300908）· 2022 · 食品制造业</small><div class='snippet'>岗位职责：1.根据公司战略与发展规划，规范薪酬管理的各项管理流程，制定完善的绩效薪酬方案，保证公司的业务目标达成；2.收集绩效薪酬方面数据，对标行业整体情况，形成数据分析报表，为薪酬福利的制定和优化提供参考；3.对公司绩效管理体系的落地实施，做好后续的结果跟进；4.做好团队组织架构搭建，对团队成员做…</div></td><td><div class='rewrite-box'>1. 根据公司战略与发展规划，制定完善的绩效薪酬方案；
+2. 收集绩效薪酬方面数据，形成数据分析报表；
+3. 落实公司绩效管理体系，跟进绩效结果；
+4. 搭建团队组织架构，进行团队成员赋能培训。</div><small class='muted'>耗时 6.94s</small></td><td><code>4-07-03-04</code> 企业人力资源管理师<br/><small class='muted'>Sim: <strong>0.8266</strong> · 常规劳动力</small></td><td><code>2-06-08-01</code> <strong>人力资源管理专业人员</strong><br/><small class='muted'>Sim: <strong>0.8261</strong> (<span class='delta-neg'>-0.0005</span>)</small><br/><span class='badge badge-blue'>非常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>非常规互动型职业</small></td><td><code>4-07-03-04</code> 企业人力资源管理师<br/><small class='muted'>Sim: <strong>0.8411</strong> · 常规劳动力</small></td></tr><tr data-ind='专用设备制造业' data-pass='0' data-lds='常规劳动力'><td class='num'>13</td><td><strong>生产技术主管</strong><br/><small class='muted'>华大智造（688114）· 2022 · 专用设备制造业</small><div class='snippet'>岗位要求：1、35岁以下，本科及以上学历，三年以上相关医疗器械制造业生产管理经验；2、熟悉生产工艺流程和生产工艺守则，具备及时准备解决生产技术问题的能力；3、熟悉售后服务工作流程，能够组织员工保质保量完成售后服务工作；4、负责生产过程中的质量跟踪，及时检查，发现和处理生产技术问题；5、熟悉CAD软件…</div></td><td><div class='rewrite-box'>1. 熟悉生产工艺流程和生产工艺守则，解决生产技术问题；
+2. 负责生产过程中的质量跟踪，检查并处理生产技术问题；
+3. 组织员工完成售后服务工作；
+4. 熟练操作CAD软件及ERP系统；
+5. 保持与售后服务工作的沟通协调。</div><small class='muted'>耗时 7.11s</small></td><td><code>4-07-03-07</code> 招聘师<br/><small class='muted'>Sim: <strong>0.6105</strong> · 常规劳动力</small></td><td><code>6-11-01-03</code> <strong>化工总控工</strong><br/><small class='muted'>Sim: <strong>0.7912</strong> (<span class='delta-pos'>+0.1807</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-warn'>&lt;0.80 筛除</span><br/><small class='muted'>常规操作型职业</small></td><td><code>6-11-01-03</code> 化工总控工<br/><small class='muted'>Sim: <strong>0.8184</strong> · 常规劳动力</small></td></tr><tr data-ind='化学原料和化学制品制造业' data-pass='0' data-lds='常规劳动力'><td class='num'>14</td><td><strong>五金仓库统计</strong><br/><small class='muted'>闰土股份（002440）· 2022 · 化学原料和化学制品制造业</small><div class='snippet'>任职要求： 1、年龄40周岁以下，大专学历，财会、统计相关专业优先。  2、能熟练使用Exel、Word等办公软件。有五金仓库工作经验者优先。 3、品德优良，踏实肯干，认真细心，爱岗敬业，具备团队合作精神。</div></td><td><div class='rewrite-box'>1. 熟练使用Excel、Word等办公软件进行数据处理和文档管理；
+2. 负责五金仓库的库存统计和盘点工作；
+3. 认真核对数据，确保统计结果的准确性和及时性；
+4. 与团队成员保持良好的沟通与协作。</div><small class='muted'>耗时 6.78s</small></td><td><code>4-07-03-07</code> 招聘师<br/><small class='muted'>Sim: <strong>0.5747</strong> · 常规劳动力</small></td><td><code>3-01-02-02</code> <strong>秘书</strong><br/><small class='muted'>Sim: <strong>0.6466</strong> (<span class='delta-pos'>+0.0719</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-warn'>&lt;0.80 筛除</span><br/><small class='muted'>常规认知型职业</small></td><td><code>4-02-05-01</code> 装卸搬运工<br/><small class='muted'>Sim: <strong>0.6863</strong> · 常规劳动力</small></td></tr><tr data-ind='医药制造业' data-pass='0' data-lds='常规劳动力'><td class='num'>15</td><td><strong>医药信息沟通专员（零售）-资中</strong><br/><small class='muted'>以岭药业（002603）· 2022 · 医药制造业</small><div class='snippet'>岗位职责： 1、根据销售主管的安排对所辖区域内所有零售药店总体销售负责，完成销售指标； 2、每日按计划拜访各店，与店员，柜组长保持密切关系，使之熟悉公司产品的主要特性与利益、并能主动向消费者推荐； 3、主动了解竞争产品情况，掌握客户信息、竞争对手信息，并向总部及时进行反馈； 任职要求： 1、大专以上…</div></td><td><div class='rewrite-box'>1. 根据销售主管安排，负责所辖区域内零售药店的销售，完成销售指标；
+2. 每日按计划拜访各零售药店，与店员和柜组长保持密切关系，推广公司产品；
+3. 主动了解竞争产品情况，收集客户和竞争对手信息，并向总部反馈；
+4. 熟悉当地终端市场的操作及营销模式，具备较强的沟通能力。</div><small class='muted'>耗时 9.03s</small></td><td><code>4-01-05-02</code> 医药商品购销员<br/><small class='muted'>Sim: <strong>0.7025</strong> · 常规劳动力</small></td><td><code>4-01-02-01</code> <strong>营销员</strong><br/><small class='muted'>Sim: <strong>0.7615</strong> (<span class='delta-pos'>+0.0590</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-warn'>&lt;0.80 筛除</span><br/><small class='muted'>常规认知型职业</small></td><td><code>4-01-05-02</code> 医药商品购销员<br/><small class='muted'>Sim: <strong>0.8085</strong> · 常规劳动力</small></td></tr><tr data-ind='土木工程建筑业' data-pass='0' data-lds='非常规劳动力'><td class='num'>16</td><td><strong>钢结构工程师</strong><br/><small class='muted'>ST 百利（603959）· 2022 · 土木工程建筑业</small><div class='snippet'>岗位职责：1、负责公司承接项目钢结构专业设计工作（含投标阶段、初步设计、施工图、竣工图、设计变更等 ）。2、负责所参与项目现场配合工作（含交底、现场指导、工程验收等）。3、完成领导交代的其他工作。任职资格： 1.本科及以上学历，钢结构相关专业。 2.有设计工作经验。 3.工作认真踏实，注重团队合作，…</div></td><td><div class='rewrite-box'>1. 负责钢结构专业设计工作，包括投标阶段、初步设计、施工图、竣工图及设计变更；
+2. 参与项目现场配合工作，如交底、现场指导和工程验收；
+3. 完成领导交代的其他工作任务。</div><small class='muted'>耗时 6.35s</small></td><td><code>4-07-03-04</code> 企业人力资源管理师<br/><small class='muted'>Sim: <strong>0.7247</strong> · 常规劳动力</small></td><td><code>2-02-12-05</code> <strong>电力工程安装工程技术人员</strong><br/><small class='muted'>Sim: <strong>0.7881</strong> (<span class='delta-pos'>+0.0634</span>)</small><br/><span class='badge badge-blue'>非常规劳动力</span> <span class='badge badge-warn'>&lt;0.80 筛除</span><br/><small class='muted'>非常规分析型职业</small></td><td><code>2-02-18-11</code> 铁路建筑工程技术人员<br/><small class='muted'>Sim: <strong>0.8481</strong> · 非常规劳动力</small></td></tr><tr data-ind='汽车制造业' data-pass='1' data-lds='常规劳动力'><td class='num'>17</td><td><strong>大东工厂-模具工程师</strong><br/><small class='muted'>模塑科技（000700）· 2022 · 汽车制造业</small><div class='snippet'>独立完成模具维修与保养工作。从事过模具制造与维修的工作优先。服从班长安排的模具维修与保养工作任务，遵守公司的规章制度，安全第一。</div></td><td><div class='rewrite-box'>1. 独立完成模具维修与保养工作；
+2. 服从班长安排的模具维修与保养工作任务；
+3. 遵守公司的规章制度；
+4. 确保维修与保养过程中的安全。</div><small class='muted'>耗时 4.60s</small></td><td><code>4-12-01-02</code> 摩托车修理工<br/><small class='muted'>Sim: <strong>0.7739</strong> · 常规劳动力</small></td><td><code>4-12-03-02</code> <strong>家用电子产品维修工</strong><br/><small class='muted'>Sim: <strong>0.8241</strong> (<span class='delta-pos'>+0.0502</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>常规操作型职业</small></td><td><code>6-31-01-09</code> 工程机械维修工<br/><small class='muted'>Sim: <strong>0.7573</strong> · 常规劳动力</small></td></tr><tr data-ind='电力、热力生产和供应业' data-pass='1' data-lds='常规劳动力'><td class='num'>18</td><td><strong>鼎和保险中山中支公司电力会员部业务推动岗</strong><br/><small class='muted'>长江电力（600900）· 2022 · 电力、热力生产和供应业</small><div class='snippet'>岗位职责： 1.负责公司特定业务的拓展、维护和服务工作 2.配合部门组织、策划营销宣传活动 3.配合销售人员进行重点客户开拓、业务追踪及关系维护 4.收集、统计、分析市场行情以及客户需求信息，撰写分析报告 5.组织销售会议、培训会议和政策的宣导工作 6.进行业务信息库的建设和维护，包括客户信息收集、…</div></td><td><div class='rewrite-box'>1. 负责公司特定业务的拓展、维护和服务工作；
+2. 配合销售人员进行重点客户开拓、业务追踪及关系维护；
+3. 收集、统计、分析市场行情以及客户需求信息，撰写分析报告；
+4. 组织销售会议、培训会议和政策的宣导工作；
+5. 进行业务信息库的建设和维护，包括客户信息收集、客户建档等；
+6. 上级交办的其他临时工作。</div><small class='muted'>耗时 10.13s</small></td><td><code>4-07-03-04</code> 企业人力资源管理师<br/><small class='muted'>Sim: <strong>0.7474</strong> · 常规劳动力</small></td><td><code>4-07-02-03</code> <strong>客户服务管理员</strong><br/><small class='muted'>Sim: <strong>0.8842</strong> (<span class='delta-pos'>+0.1368</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>常规认知型职业</small></td><td><code>2-06-07-14</code> 企业合规师<br/><small class='muted'>Sim: <strong>0.7645</strong> · 非常规劳动力</small></td></tr><tr data-ind='电气机械和器材制造业' data-pass='1' data-lds='常规劳动力'><td class='num'>19</td><td><strong>电池设备助理工程师</strong><br/><small class='muted'>爱康科技（002610）· 2022 · 电气机械和器材制造业</small><div class='snippet'>工作职责：  1、及时有效地处理产线设备出现的异常状况；  2、点检产线设备的日常运行状况；  3、监督，培训产线员工的操作手法及安全；  4、配合工程师做好周，月，年度维护工作； 5、管理好区域内5S 任职资格：    1、大专及以上学历， 机械及自动化、电子类专业优先； 2、1年以上机械，电子类…</div></td><td><div class='rewrite-box'>1. 及时处理产线设备异常状况；
+2. 点检产线设备日常运行状况；
+3. 监督并培训产线员工操作手法及安全；
+4. 配合工程师完成周、月、年度维护工作；
+5. 管理区域内5S。</div><small class='muted'>耗时 7.36s</small></td><td><code>6-30-04-01</code> 船舶甲板设备操作工<br/><small class='muted'>Sim: <strong>0.7694</strong> · 常规劳动力</small></td><td><code>6-30-05-04</code> <strong>索道运输机械操作工</strong><br/><small class='muted'>Sim: <strong>0.8438</strong> (<span class='delta-pos'>+0.0744</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>常规操作型职业</small></td><td><code>6-28-01-14</code> 变配电运行值班员<br/><small class='muted'>Sim: <strong>0.8243</strong> · 常规劳动力</small></td></tr><tr data-ind='计算机、通信和其他电子设备制造业' data-pass='1' data-lds='非常规劳动力'><td class='num'>20</td><td><strong>中级/高级硬件开发工程师（五险一金）</strong><br/><small class='muted'>长飞光纤（601869）· 2022 · 计算机、通信和其他电子设备制造业</small><div class='snippet'>岗位职责：1.负责电路方案、原理图、PCB设计文件审核；2.参与新产品开发前期期间的选型和方案可行性评估；3.负责部门开发流程的整理和制定；4.负责项目硬件需求评审；5.负责内部员工技能培养。技能要求：1. 电子信息、自动化专业本科以上学历，四年以上相关工作经验；2. 具备负责重大项目硬件类开发的经…</div></td><td><div class='rewrite-box'>1. 负责电路方案、原理图及PCB设计文件审核；
+2. 参与新产品开发前期的选型和方案可行性评估；
+3. 负责部门开发流程的整理和制定；
+4. 负责项目硬件需求评审；
+5. 负责内部员工技能培养。</div><small class='muted'>耗时 8.40s</small></td><td><code>4-07-03-04</code> 企业人力资源管理师<br/><small class='muted'>Sim: <strong>0.7398</strong> · 常规劳动力</small></td><td><code>2-02-12-02</code> <strong>供用电工程技术人员</strong><br/><small class='muted'>Sim: <strong>0.8400</strong> (<span class='delta-pos'>+0.1002</span>)</small><br/><span class='badge badge-blue'>非常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>非常规分析型职业</small></td><td><code>2-02-10-06</code> 嵌入式系统设计工程技术人员<br/><small class='muted'>Sim: <strong>0.7924</strong> · 非常规劳动力</small></td></tr><tr data-ind='软件和信息技术服务业' data-pass='1' data-lds='非常规劳动力'><td class='num'>21</td><td><strong>产品助理</strong><br/><small class='muted'>金山办公（688111）· 2022 · 软件和信息技术服务业</small><div class='snippet'>深入了解行业和竞品发展现状，准确掌握用户消费心理和当前技术发展趋势，执行公司战略目标，进行产品规划设计，协调研发团队按进度实现产品目标;推动产品市场拓展和营销工作开展。 任职要求: 1.有2年以上软件或互联网产品设计经验； 2.熟悉多媒体或者图像处理领域，有独立的产品规划设计能力； 3.对关键数据敏…</div></td><td><div class='rewrite-box'>1. 深入了解行业和竞品发展现状；
+2. 掌握用户消费心理和当前技术发展趋势；
+3. 进行产品规划设计；
+4. 协调研发团队按进度实现产品目标；
+5. 推动产品市场拓展和营销工作开展。</div><small class='muted'>耗时 7.07s</small></td><td><code>4-01-02-01</code> 营销员<br/><small class='muted'>Sim: <strong>0.7055</strong> · 常规劳动力</small></td><td><code>2-06-07-02</code> <strong>市场营销专业人员</strong><br/><small class='muted'>Sim: <strong>0.8566</strong> (<span class='delta-pos'>+0.1511</span>)</small><br/><span class='badge badge-blue'>非常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>非常规互动型职业</small></td><td><code>2-06-07-02</code> 市场营销专业人员<br/><small class='muted'>Sim: <strong>0.8076</strong> · 非常规劳动力</small></td></tr><tr data-ind='道路运输业' data-pass='1' data-lds='非常规劳动力'><td class='num'>22</td><td><strong>设计院副院长（职业经理人）</strong><br/><small class='muted'>宁沪高速（600377）· 2021 · 道路运输业</small><div class='snippet'>一、岗位职责  1.负责有效执行和落实公司经营指标与总体战略；  2.协调分管部门之间的工作，定期召开会议，根据经营管理层的决策精神指导分管部门工作；  3.负责对公司日常经营管理工作计划的督导和跟进；  4.在职责范围内对分管工作遇到的问题进行决策，及时解决问题；  5.负责跟进分管工作的进度情况…</div></td><td><div class='rewrite-box'>1. 负责有效执行和落实公司经营指标与总体战略；
+2. 协调分管部门之间的工作，定期召开会议，根据经营管理层的决策精神指导分管部门工作；
+3. 对公司日常经营管理工作计划进行督导和跟进；
+4. 在职责范围内对分管工作遇到的问题进行决策，及时解决问题；
+5. 跟进分管工作的进度情况，重大事情及时向上级汇报；
+6. 负责公司市场化业务拓展、经营管理等工作。</div><small class='muted'>耗时 12.90s</small></td><td><code>4-07-03-04</code> 企业人力资源管理师<br/><small class='muted'>Sim: <strong>0.8711</strong> · 常规劳动力</small></td><td><code>1-06-02-00</code> <strong>事业单位负责人</strong><br/><small class='muted'>Sim: <strong>0.8928</strong> (<span class='delta-pos'>+0.0217</span>)</small><br/><span class='badge badge-blue'>非常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>非常规互动型职业</small></td><td><code>1-06-02-00</code> 事业单位负责人<br/><small class='muted'>Sim: <strong>0.8089</strong> · 非常规劳动力</small></td></tr><tr data-ind='零售业' data-pass='1' data-lds='常规劳动力'><td class='num'>23</td><td><strong>公共事务及传讯专员</strong><br/><small class='muted'>友好集团（600778）· 2022 · 零售业</small><div class='snippet'>职责描述：   1、配合PAC部门活动的执行，负责跟踪、总结活动的档案记载，宣传简报制作等；     2、负责公司的公益活动、企业形象展示活动的执行、传播；    3、配合销售市场部进行市场活动的支持，扩大市场影响和宣传效果；    4、负责公司企业文化建设，内部刊物的采访、写稿，负责公司大事记的整…</div></td><td><div class='rewrite-box'>1. 跟踪、总结公共事务活动的档案记载，制作宣传简报；
+2. 执行公司公益活动、企业形象展示活动，进行传播；
+3. 支持市场活动，扩大市场影响和宣传效果；
+4. 建设企业文化，负责内部刊物的采访、写稿，整理公司大事记；
+5. 与各部门沟通，进行信息采集和宣传，负责公司与外部各方的联系，报送相关信息；
+6. 执行PAC团队建设和相关培训、主题活动；
+7. 策划并安排PAC部门重点项目的整体宣传推广；
+8. 策划和撰写公司宣传稿件；
+9. 执行公司线上、线下活动的宣传，制定阶段性宣传计划，具备数据分析和预判能力；
+10. 完成上级交代的其他事项。</div><small class='muted'>耗时 20.79s</small></td><td><code>4-07-03-04</code> 企业人力资源管理师<br/><small class='muted'>Sim: <strong>0.6949</strong> · 常规劳动力</small></td><td><code>3-01-02-03</code> <strong>公关员</strong><br/><small class='muted'>Sim: <strong>0.8464</strong> (<span class='delta-pos'>+0.1515</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>常规认知型职业</small></td><td><code>3-01-02-03</code> 公关员<br/><small class='muted'>Sim: <strong>0.8900</strong> · 常规劳动力</small></td></tr><tr data-ind='食品制造业' data-pass='0' data-lds='非常规劳动力'><td class='num'>24</td><td><strong>节能减排办公室职员</strong><br/><small class='muted'>梅花生物（600873）· 2022 · 食品制造业</small><div class='snippet'>一、任职要求： 1、本科及以上学历 2、沟通表达能力强。 3、能源与动力工程、电气等相关专业优先。 二、岗位职责： 1、负责节能减排数据的收集和整理。 2、承担能评、绿色制造、能源审计、碳核查等项目咨询工作。 3、参与组织项目协调会议或评审会议。 三、工资待遇： 五险一金，5000-6000元/月，…</div></td><td><div class='rewrite-box'>1. 负责节能减排数据的收集和整理；
+2. 承担能评、绿色制造、能源审计、碳核查等项目咨询工作；
+3. 参与组织项目协调会议或评审会议。</div><small class='muted'>耗时 6.58s</small></td><td><code>2-02-27-02</code> 环境污染防治工程技术人员<br/><small class='muted'>Sim: <strong>0.6348</strong> · 非常规劳动力</small></td><td><code>2-02-30-06</code> <strong>能源管理工程技术人员</strong><br/><small class='muted'>Sim: <strong>0.7967</strong> (<span class='delta-pos'>+0.1619</span>)</small><br/><span class='badge badge-blue'>非常规劳动力</span> <span class='badge badge-warn'>&lt;0.80 筛除</span><br/><small class='muted'>非常规分析型职业</small></td><td><code>2-02-30-06</code> 能源管理工程技术人员<br/><small class='muted'>Sim: <strong>0.7558</strong> · 非常规劳动力</small></td></tr><tr data-ind='专用设备制造业' data-pass='1' data-lds='常规劳动力'><td class='num'>25</td><td><strong>安全管理员</strong><br/><small class='muted'>仕净科技（301030）· 2022 · 专用设备制造业</small><div class='snippet'>安全员职位描述岗位职责：1、认真贯彻执行国家有关法律法规，坚持安全第一、预防为主的方针，落实公司的各项安全生产规章制度；2、配合项目部对员工做好三级安全教育及施工现场的相关作业手续；3、监督检查项目施工安全工作，发现违章及安全隐患，及时提出整改，并跟踪整改至闭环；4、组织参与安全技术交底，对施工全过…</div></td><td><div class='rewrite-box'>1. 贯彻执行国家安全生产法律法规及公司规章制度；
+2. 组织实施三级安全教育及施工现场作业手续；
+3. 监督检查施工安全工作，发现并整改违章及安全隐患；
+4. 参与安全技术交底，对施工全过程进行监管控制；
+5. 落实安全日检日报制度，检查劳动保护用品及安全设施防护；
+6. 调查分析安全事故，提出处理意见并制定纠正预防措施。</div><small class='muted'>耗时 12.21s</small></td><td><code>2-02-28-03</code> 安全生产管理工程技术人员<br/><small class='muted'>Sim: <strong>0.8207</strong> · 非常规劳动力</small></td><td><code>6-31-06-00</code> <strong>安全员</strong><br/><small class='muted'>Sim: <strong>0.8893</strong> (<span class='delta-pos'>+0.0686</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>常规操作型职业</small></td><td><code>6-31-06-00</code> 安全员<br/><small class='muted'>Sim: <strong>0.9192</strong> · 常规劳动力</small></td></tr><tr data-ind='化学原料和化学制品制造业' data-pass='1' data-lds='常规劳动力'><td class='num'>26</td><td><strong>检验员</strong><br/><small class='muted'>中广核技（000881）· 2022 · 化学原料和化学制品制造业</small><div class='snippet'>工作内容： 1.来料检验异常的协助处理。 2.生产过程中的质量管控。 3.产品加工完成之后的生产检验。  任职资格： 教育背景：中专及以上学历，生物、食品安全、化学化工等检验检测相关专业优先 年 龄：18-50周岁 健康状况：身体健康 经验经历：有制造型企业质量管控经验优先 技能技巧：细心、责任心强…</div></td><td><div class='rewrite-box'>1. 来料检验异常的协助处理；
+2. 生产过程中的质量管控；
+3. 产品加工完成之后的生产检验。</div><small class='muted'>耗时 5.12s</small></td><td><code>4-07-03-07</code> 招聘师<br/><small class='muted'>Sim: <strong>0.6238</strong> · 常规劳动力</small></td><td><code>6-31-03-05</code> <strong>质检员</strong><br/><small class='muted'>Sim: <strong>0.8110</strong> (<span class='delta-pos'>+0.1872</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>常规操作型职业</small></td><td><code>6-31-03-05</code> 质检员<br/><small class='muted'>Sim: <strong>0.8558</strong> · 常规劳动力</small></td></tr><tr data-ind='医药制造业' data-pass='1' data-lds='常规劳动力'><td class='num'>27</td><td><strong>药品验收员</strong><br/><small class='muted'>同仁堂（600085）· 2022 · 医药制造业</small><div class='snippet'>岗位职责：1、按操作规程做好公司购进、销退药品的质量检查和验收；2、规范、及时完成验收记录；3、采集并上传入库药品的电子监管信息；4、完成质量管理部交办的其他工作。 岗位要求:1、中药学专业中专以上学历，或者具有中药学中级以上专业技术职称；2、了解药品验收工作，有药品验收、养护工作经验者优先；3、有…</div></td><td><div class='rewrite-box'>1. 按操作规程进行公司购进、销退药品的质量检查和验收；
+2. 规范、及时完成验收记录；
+3. 采集并上传入库药品的电子监管信息；
+4. 完成质量管理部交办的其他工作。</div><small class='muted'>耗时 7.54s</small></td><td><code>4-01-05-02</code> 医药商品购销员<br/><small class='muted'>Sim: <strong>0.7392</strong> · 常规劳动力</small></td><td><code>4-07-06-01</code> <strong>商品监督员</strong><br/><small class='muted'>Sim: <strong>0.8298</strong> (<span class='delta-pos'>+0.0906</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>常规认知型职业</small></td><td><code>4-08-05-04</code> 药物检验员<br/><small class='muted'>Sim: <strong>0.8797</strong> · 常规劳动力</small></td></tr><tr data-ind='土木工程建筑业' data-pass='1' data-lds='常规劳动力'><td class='num'>28</td><td><strong>水土保持设计师</strong><br/><small class='muted'>山东路桥（000498）· 2022 · 土木工程建筑业</small><div class='snippet'>招聘专业：水土保持与荒漠化防治、环境工程、环境生态工程            岗位职责：       1、负责水土保持方案编制，水土保持监测，技术方案汇报；       2、负责水资源论证和洪水影响评价报告编制，技术方案汇报；       3、项目实施过程中提供必要的现场服务。           …</div></td><td><div class='rewrite-box'>1. 负责水土保持方案编制及水土保持监测；
+2. 编制水资源论证和洪水影响评价报告；
+3. 提供项目实施过程中的现场技术服务；
+4. 熟练使用Auto CAD、Photoshop、ZDM及相关计算预测和绘图软件。</div><small class='muted'>耗时 10.31s</small></td><td><code>2-02-27-02</code> 环境污染防治工程技术人员<br/><small class='muted'>Sim: <strong>0.6706</strong> · 非常规劳动力</small></td><td><code>4-09-02-01</code> <strong>水文勘测工</strong><br/><small class='muted'>Sim: <strong>0.8437</strong> (<span class='delta-pos'>+0.1731</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>非常规/常规操作型职业（附表3拆分类）</small></td><td><code>2-02-21-01</code> 水文水资源工程技术人员<br/><small class='muted'>Sim: <strong>0.8119</strong> · 非常规劳动力</small></td></tr><tr data-ind='汽车制造业' data-pass='0' data-lds='非常规劳动力'><td class='num'>29</td><td><strong>IT工程师-系统开发高级业务主任工程师(J11345)</strong><br/><small class='muted'>一汽富维（600742）· 2022 · 汽车制造业</small><div class='snippet'>岗位职责:  1、熟练掌握.Net编程技术，对.Net技术有深入研究；  2、熟练使用SQL Server、MySQL数据库；  3、了解物料管理系统，了 解ERP系统；  4、有汽车零部件企业工作经验优先。  任职要求:  1.***本科及以上学历；  2.计算机、通讯相关专业；  3.五年及以上…</div></td><td><div class='rewrite-box'>1. 熟练掌握.Net编程技术并进行深入研究；
+2. 熟练使用SQL Server、MySQL数据库；
+3. 了解物料管理系统及ERP系统；
+4. 具备五年及以上相关工作经验。</div><small class='muted'>耗时 7.13s</small></td><td><code>4-07-03-07</code> 招聘师<br/><small class='muted'>Sim: <strong>0.6071</strong> · 常规劳动力</small></td><td><code>2-02-30-09</code> <strong>数据分析处理工程技术人员</strong><br/><small class='muted'>Sim: <strong>0.5440</strong> (<span class='delta-neg'>-0.0631</span>)</small><br/><span class='badge badge-blue'>非常规劳动力</span> <span class='badge badge-warn'>&lt;0.80 筛除</span><br/><small class='muted'>非常规分析型职业</small></td><td><code>2-02-10-05</code> 信息系统分析工程技术人员<br/><small class='muted'>Sim: <strong>0.7097</strong> · 非常规劳动力</small></td></tr><tr data-ind='电力、热力生产和供应业' data-pass='0' data-lds='常规劳动力'><td class='num'>30</td><td><strong>行政接待经理</strong><br/><small class='muted'>协鑫能科（002015）· 2022 · 电力、热力生产和供应业</small><div class='snippet'>岗位职责： 1、落实集团总部、重要客户及政府机构的访问、交流、参观等接待工作，含会议、宴请、活动等各项安排； 2、能针对不同的接待要求，提供妥当的个性化方案，确保接待礼仪、质量标准； 3、作为内外衔接的重要窗口，始终保持良好的精神风貌，高标准执行公司的接待服务规范； 4、负责与政府、事业单位、集团公…</div></td><td><div class='rewrite-box'>1. 落实集团总部、重要客户及政府机构的访问、交流、参观等接待工作，含会议、宴请、活动等各项安排；
+2. 针对不同的接待要求，提供妥当的个性化方案，确保接待礼仪、质量标准；
+3. 作为内外衔接的重要窗口，始终保持良好的精神风貌，高标准执行公司的接待服务规范；
+4. 负责与政府、事业单位、集团公司等机构公共关系的建立、维护及保持；
+5. 做好重要事项记录并传达给相关人员，跟进落实，不遗漏，不延误。</div><small class='muted'>耗时 14.88s</small></td><td><code>4-07-03-04</code> 企业人力资源管理师<br/><small class='muted'>Sim: <strong>0.6986</strong> · 常规劳动力</small></td><td><code>4-07-04-02</code> <strong>旅游团队领队</strong><br/><small class='muted'>Sim: <strong>0.7864</strong> (<span class='delta-pos'>+0.0878</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-warn'>&lt;0.80 筛除</span><br/><small class='muted'>常规认知型职业</small></td><td><code>3-01-01-01</code> 行政办事员<br/><small class='muted'>Sim: <strong>0.8141</strong> · 常规劳动力</small></td></tr><tr data-ind='电气机械和器材制造业' data-pass='1' data-lds='非常规劳动力'><td class='num'>31</td><td><strong>硬件测试工程师</strong><br/><small class='muted'>科华数据（002335）· 2022 · 电气机械和器材制造业</small><div class='snippet'>岗位职责:  1、主要负责光伏、储能产品的系统及硬件测试工作，保证产品的研发质量；  2、拟定样机的测试方案与测试计划，对测试问题进行跟踪、闭环、分析与总结，输出测试报告；  3、负责产品开发、生产、市场质量监控及质量活动改进。    要求:  1、本科以上学历，电气工程、电力电子、电子信息、电气自…</div></td><td><div class='rewrite-box'>1. 负责光伏、储能产品的系统及硬件测试工作，确保产品质量；
+2. 拟定样机测试方案与测试计划，跟踪测试问题并输出测试报告；
+3. 参与产品开发、生产及市场质量监控工作；
+4. 改进质量活动，提升产品质量和性能。</div><small class='muted'>耗时 9.06s</small></td><td><code>2-02-12-02</code> 供用电工程技术人员<br/><small class='muted'>Sim: <strong>0.7470</strong> · 非常规劳动力</small></td><td><code>2-02-12-02</code> <strong>供用电工程技术人员</strong><br/><small class='muted'>Sim: <strong>0.8743</strong> (<span class='delta-pos'>+0.1273</span>)</small><br/><span class='badge badge-blue'>非常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>非常规分析型职业</small></td><td><code>2-02-29-05</code> 可靠性工程技术人员<br/><small class='muted'>Sim: <strong>0.8476</strong> · 非常规劳动力</small></td></tr><tr data-ind='计算机、通信和其他电子设备制造业' data-pass='0' data-lds='常规劳动力'><td class='num'>32</td><td><strong>生产物料管理（PMC）</strong><br/><small class='muted'>三环集团（300408）· 2022 · 计算机、通信和其他电子设备制造业</small><div class='snippet'>1、下达生产计划和任务，安排控制生产进度，及时对生产异常做出反应2、有良好的组织协调能力和表达能力；3、有2年以上的生产管理经验    百度搜索马 克 数 据 网</div></td><td><div class='rewrite-box'>1. 下达生产计划和任务，安排控制生产进度；
+2. 及时对生产异常做出反应；
+3. 具备良好的组织协调能力；
+4. 拥有2年以上的生产管理经验。</div><small class='muted'>耗时 6.75s</small></td><td><code>2-02-06-03</code> 化工生产工程技术人员<br/><small class='muted'>Sim: <strong>0.6502</strong> · 非常规劳动力</small></td><td><code>4-02-06-05</code> <strong>供应链管理师</strong><br/><small class='muted'>Sim: <strong>0.6801</strong> (<span class='delta-pos'>+0.0299</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-warn'>&lt;0.80 筛除</span><br/><small class='muted'>常规操作型职业</small></td><td><code>4-02-06-05</code> 供应链管理师<br/><small class='muted'>Sim: <strong>0.6824</strong> · 常规劳动力</small></td></tr><tr data-ind='软件和信息技术服务业' data-pass='1' data-lds='常规劳动力'><td class='num'>33</td><td><strong>区域拓展专员</strong><br/><small class='muted'>软通动力（301236）· 2022 · 软件和信息技术服务业</small><div class='snippet'>岗位职责:   围绕乡镇市场，对所辖市场拓展、ST\SO  负责：   1、开拓区域零售门店，推动小度系列产品业务落地；   2、零售门店日常拜访、巡视，业务指导，零售管理；   3、负责区域零售门店进行业务推广，产品介绍、业务模式输出，完成业绩指标；   4、建立维护良好的合作关系。  岗位要求：…</div></td><td><div class='rewrite-box'>1. 开拓区域零售门店，推动小度系列产品业务落地；
+2. 零售门店日常拜访、巡视，提供业务指导，进行零售管理；
+3. 负责区域零售门店的业务推广，产品介绍及业务模式输出，完成业绩指标；
+4. 建立并维护良好的合作关系。</div><small class='muted'>耗时 9.16s</small></td><td><code>4-07-03-04</code> 企业人力资源管理师<br/><small class='muted'>Sim: <strong>0.7149</strong> · 常规劳动力</small></td><td><code>4-01-02-06</code> <strong>连锁经营管理师</strong><br/><small class='muted'>Sim: <strong>0.8201</strong> (<span class='delta-pos'>+0.1052</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>常规认知型职业</small></td><td><code>4-01-02-06</code> 连锁经营管理师<br/><small class='muted'>Sim: <strong>0.7950</strong> · 常规劳动力</small></td></tr><tr data-ind='道路运输业' data-pass='0' data-lds='常规劳动力'><td class='num'>34</td><td><strong>理财经理（北京）(中原信托)</strong><br/><small class='muted'>中原高速（600020）· 2018 · 道路运输业</small><div class='snippet'>职责描述： 1、负责信托产品的营销，机构和自然人客户的开发及维护； 2、负责信托产品认购、客户签约和资金划转等。 任职要求： 1、全日制大学本科及以上学历； 2、金融、经济、市场营销等相关专业。 3、1年及以上金融行业营销从业经验，或从事高端房产、名车、奢侈品和高档酒店等销售从业者； 4、具有较强财…</div></td><td><div class='rewrite-box'>1. 负责信托产品的营销及机构和自然人客户的开发与维护；
+2. 负责信托产品认购、客户签约和资金划转等流程；
+3. 具备较强的财富管理和沟通协调能力；
+4. 拥有一定客户资源；
+5. 有信托从业经验或大客户营销经验者优先。</div><small class='muted'>耗时 9.61s</small></td><td><code>2-06-11-06</code> 期货专业人员<br/><small class='muted'>Sim: <strong>0.6496</strong> · 非常规劳动力</small></td><td><code>4-07-02-03</code> <strong>客户服务管理员</strong><br/><small class='muted'>Sim: <strong>0.7612</strong> (<span class='delta-pos'>+0.1116</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-warn'>&lt;0.80 筛除</span><br/><small class='muted'>常规认知型职业</small></td><td><code>4-05-05-02</code> 资产管理师<br/><small class='muted'>Sim: <strong>0.7568</strong> · 常规劳动力</small></td></tr><tr data-ind='零售业' data-pass='1' data-lds='常规劳动力'><td class='num'>35</td><td><strong>推广专员（湘潭）</strong><br/><small class='muted'>老百姓（603883）· 2022 · 零售业</small><div class='snippet'>岗位职责：1、负责营销推广方案的策划、执行标准、落实及全程跟进；2、负责营销方案的评估与总结；3、负责收集活动数据，及时分析总结并改进促销推广思路和方法；4、负责收集各部门的推广需求，合理安排蹲点计划；5、负责营销活动中突发情况的处理。 任职要求：1、大专以上学历，相关医药学等相关专业，优秀应届毕业…</div></td><td><div class='rewrite-box'>1. 负责营销推广方案的策划、执行标准、落实及全程跟进；
+2. 负责营销方案的评估与总结；
+3. 收集活动数据，及时分析总结并改进促销推广思路和方法；
+4. 收集各部门的推广需求，合理安排蹲点计划；
+5. 负责营销活动中突发情况的处理。</div><small class='muted'>耗时 10.46s</small></td><td><code>2-06-07-03</code> 商务策划专业人员<br/><small class='muted'>Sim: <strong>0.7697</strong> · 非常规劳动力</small></td><td><code>4-07-02-03</code> <strong>客户服务管理员</strong><br/><small class='muted'>Sim: <strong>0.8259</strong> (<span class='delta-pos'>+0.0562</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>常规认知型职业</small></td><td><code>4-01-02-01</code> 营销员<br/><small class='muted'>Sim: <strong>0.8308</strong> · 常规劳动力</small></td></tr><tr data-ind='食品制造业' data-pass='1' data-lds='常规劳动力'><td class='num'>36</td><td><strong>GZ流通渠道销售主管（福建）</strong><br/><small class='muted'>佳禾食品（605300）· 2022 · 食品制造业</small><div class='snippet'>职位描述：1.负责终端门店系统、批发市场、经销商，依据区域销售规划，制定区域规划，并分解指标，确保各项指标达成2.根据大区市场布局，优化业务线路，提高拜访效率，完成团队线路规划和网点搭建工作； 3.密切关注并搜集区域内竞品的市场动态、价格等信息，准确即时反馈并采取有效措施； 4.负责制定终端客户全年…</div></td><td><div class='rewrite-box'>1. 制定并分解区域销售规划指标，确保达成销售目标；
+2. 优化业务线路，提高拜访效率，完成团队线路规划和网点搭建工作；
+3. 搜集竞品市场动态、价格信息，采取有效措施应对；
+4. 制定并执行终端客户合作计划，检查与反馈执行情况；
+5. 负责终端客户必备SKU进场，新店开业的产品进场和活动。</div><small class='muted'>耗时 13.52s</small></td><td><code>4-07-02-03</code> 客户服务管理员<br/><small class='muted'>Sim: <strong>0.7596</strong> · 常规劳动力</small></td><td><code>4-01-02-06</code> <strong>连锁经营管理师</strong><br/><small class='muted'>Sim: <strong>0.8474</strong> (<span class='delta-pos'>+0.0878</span>)</small><br/><span class='badge badge-gray'>常规劳动力</span> <span class='badge badge-ok'>≥0.80 保留</span><br/><small class='muted'>常规认知型职业</small></td><td><code>4-01-02-06</code> 连锁经营管理师<br/><small class='muted'>Sim: <strong>0.7343</strong> · 常规劳动力</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    由规范化复现工程 <code>text_mining_pipeline</code> 自动生成 · 指标全部来源于本地离线实测运行
+  </footer>
+</div>
+<script>
+function filterRows() {
+  const ind = document.getElementById('indFilter').value;
+  const lds = document.getElementById('ldsFilter').value;
+  const pass = document.getElementById('passFilter').value;
+  const kw = document.getElementById('kwFilter').value.trim().toLowerCase();
+  const rows = document.querySelectorAll('#detailsTable tbody tr');
+  let shown = 0;
+  rows.forEach(tr => {
+    const okInd = !ind || tr.getAttribute('data-ind') === ind;
+    const okLds = !lds || tr.getAttribute('data-lds') === lds;
+    const okPass = !pass || tr.getAttribute('data-pass') === pass;
+    const okKw = !kw || tr.innerText.toLowerCase().includes(kw);
+    const show = okInd && okLds && okPass && okKw;
+    tr.style.display = show ? '' : 'none';
+    if (show) shown += 1;
+  });
+  document.getElementById('visibleCount').innerText = '当前显示 ' + shown + ' / ' + rows.length + ' 条';
+}
+filterRows();
+</script>
+</body>
+</html>

@@ -1,0 +1,296 @@
+{
+  "alignment_spec": "Appendix Table 2 (numbered tasks vs Dadian main_tasks) + Appendix Table 3 (62 sub-majors LDS mapping)",
+  "dadian_summary": {
+    "total_occupations": 1636,
+    "distinct_major_classes": 8,
+    "distinct_sub_major_classes": 74,
+    "distinct_minor_classes": 381,
+    "digital_occupations_S": 97,
+    "green_occupations_L": 110,
+    "with_nonempty_definition": 1636,
+    "with_nonempty_tasks": 1625,
+    "avg_canonical_text_chars": 184.6,
+    "major_class_breakdown": [
+      {
+        "major_code": "1",
+        "major_name": "党的机关、国家机关、群众团体和社会组织、企事业单位负责人",
+        "count": 25
+      },
+      {
+        "major_code": "2",
+        "major_name": "专业技术人员",
+        "count": 489
+      },
+      {
+        "major_code": "3",
+        "major_name": "办事人员和有关人员",
+        "count": 36
+      },
+      {
+        "major_code": "4",
+        "major_name": "社会生产服务和生活服务人员",
+        "count": 357
+      },
+      {
+        "major_code": "5",
+        "major_name": "农、林、牧、渔业生产及辅助人员",
+        "count": 54
+      },
+      {
+        "major_code": "6",
+        "major_name": "生产制造及有关人员",
+        "count": 670
+      },
+      {
+        "major_code": "7",
+        "major_name": "军队人员",
+        "count": 4
+      },
+      {
+        "major_code": "8",
+        "major_name": "不便分类的其他从业人员",
+        "count": 1
+      }
+    ]
+  },
+  "dadian_embed_sec": 148.91,
+  "dadian_named_embed_sec": 132.68,
+  "thresholds": [
+    0.65,
+    0.7,
+    0.75,
+    0.8,
+    0.85
+  ],
+  "stage1_llm_telemetry": {
+    "model_file": "Qwen2.5-7B-Instruct-Q4_K_M.gguf",
+    "backend": "llama.cpp Vulkan0 (Intel Arc 140T GPU, ngl=99)",
+    "total_attempted": 36,
+    "total_succeeded": 36,
+    "success_rate_pct": 100.0,
+    "batch_wall_sec": 348.92,
+    "avg_latency_per_posting_sec": 9.521,
+    "avg_completion_tokens": 81.1,
+    "effective_gen_tokens_per_sec": 8.51,
+    "extrapolated_days_for_6537k_templates": 720.4
+  },
+  "stage2_sbert_evaluation": {
+    "strategies": {
+      "raw_baseline": {
+        "n_samples": 36,
+        "mean_sim": 0.711,
+        "median_sim": 0.716,
+        "p25_sim": 0.65,
+        "p75_sim": 0.7597,
+        "min_sim": 0.5747,
+        "max_sim": 0.8711,
+        "mean_top1_top2_margin": 0.0224,
+        "distinct_matched_occupations": 17,
+        "digital_occ_matched_count": 1,
+        "threshold_retention": {
+          "ge_0.65": {
+            "count": 27,
+            "retention_pct": 75.0
+          },
+          "ge_0.70": {
+            "count": 21,
+            "retention_pct": 58.33
+          },
+          "ge_0.75": {
+            "count": 10,
+            "retention_pct": 27.78
+          },
+          "ge_0.80": {
+            "count": 4,
+            "retention_pct": 11.11
+          },
+          "ge_0.85": {
+            "count": 2,
+            "retention_pct": 5.56
+          }
+        },
+        "lds_breakdown_all": {
+          "non_routine_count": 9,
+          "routine_count": 26,
+          "unlisted_count": 1,
+          "sample_lds_ratio": 0.346
+        },
+        "lds_breakdown_ge_080": {
+          "non_routine_count": 1,
+          "routine_count": 3,
+          "unlisted_count": 0,
+          "sample_lds_ratio": 0.333
+        },
+        "five_class_distribution": [
+          {
+            "five_class": "常规认知型职业",
+            "count": 22
+          },
+          {
+            "five_class": "非常规分析型职业",
+            "count": 7
+          },
+          {
+            "five_class": "常规操作型职业",
+            "count": 4
+          },
+          {
+            "five_class": "非常规互动型职业",
+            "count": 2
+          },
+          {
+            "five_class": "未列入附表3（非企业经营/兜底类）",
+            "count": 1
+          }
+        ]
+      },
+      "llm_rewrite_paper": {
+        "n_samples": 36,
+        "mean_sim": 0.8019,
+        "median_sim": 0.8213,
+        "p25_sim": 0.7877,
+        "p75_sim": 0.8444,
+        "min_sim": 0.544,
+        "max_sim": 0.8983,
+        "mean_top1_top2_margin": 0.0201,
+        "distinct_matched_occupations": 31,
+        "digital_occ_matched_count": 4,
+        "threshold_retention": {
+          "ge_0.65": {
+            "count": 34,
+            "retention_pct": 94.44
+          },
+          "ge_0.70": {
+            "count": 32,
+            "retention_pct": 88.89
+          },
+          "ge_0.75": {
+            "count": 30,
+            "retention_pct": 83.33
+          },
+          "ge_0.80": {
+            "count": 22,
+            "retention_pct": 61.11
+          },
+          "ge_0.85": {
+            "count": 7,
+            "retention_pct": 19.44
+          }
+        },
+        "lds_breakdown_all": {
+          "non_routine_count": 16,
+          "routine_count": 19,
+          "unlisted_count": 1,
+          "sample_lds_ratio": 0.842
+        },
+        "lds_breakdown_ge_080": {
+          "non_routine_count": 10,
+          "routine_count": 12,
+          "unlisted_count": 0,
+          "sample_lds_ratio": 0.833
+        },
+        "five_class_distribution": [
+          {
+            "five_class": "常规认知型职业",
+            "count": 11
+          },
+          {
+            "five_class": "非常规分析型职业",
+            "count": 10
+          },
+          {
+            "five_class": "常规操作型职业",
+            "count": 7
+          },
+          {
+            "five_class": "非常规互动型职业",
+            "count": 6
+          },
+          {
+            "five_class": "未列入附表3（非企业经营/兜底类）",
+            "count": 1
+          },
+          {
+            "five_class": "非常规/常规操作型职业（附表3拆分类）",
+            "count": 1
+          }
+        ]
+      },
+      "title_plus_llm": {
+        "n_samples": 36,
+        "mean_sim": 0.795,
+        "median_sim": 0.8081,
+        "p25_sim": 0.7566,
+        "p75_sim": 0.8327,
+        "min_sim": 0.6693,
+        "max_sim": 0.9192,
+        "mean_top1_top2_margin": 0.0251,
+        "distinct_matched_occupations": 33,
+        "digital_occ_matched_count": 5,
+        "threshold_retention": {
+          "ge_0.65": {
+            "count": 36,
+            "retention_pct": 100.0
+          },
+          "ge_0.70": {
+            "count": 33,
+            "retention_pct": 91.67
+          },
+          "ge_0.75": {
+            "count": 29,
+            "retention_pct": 80.56
+          },
+          "ge_0.80": {
+            "count": 20,
+            "retention_pct": 55.56
+          },
+          "ge_0.85": {
+            "count": 4,
+            "retention_pct": 11.11
+          }
+        },
+        "lds_breakdown_all": {
+          "non_routine_count": 16,
+          "routine_count": 20,
+          "unlisted_count": 0,
+          "sample_lds_ratio": 0.8
+        },
+        "lds_breakdown_ge_080": {
+          "non_routine_count": 9,
+          "routine_count": 11,
+          "unlisted_count": 0,
+          "sample_lds_ratio": 0.818
+        },
+        "five_class_distribution": [
+          {
+            "five_class": "常规认知型职业",
+            "count": 12
+          },
+          {
+            "five_class": "非常规分析型职业",
+            "count": 10
+          },
+          {
+            "five_class": "常规操作型职业",
+            "count": 8
+          },
+          {
+            "five_class": "非常规互动型职业",
+            "count": 6
+          }
+        ]
+      }
+    },
+    "ablation_comparison": {
+      "sbert_encode_3x_samples_sec": 6.47,
+      "llm_vs_raw_mean_sim_delta": 0.0909,
+      "llm_vs_raw_improved_count": 32,
+      "title_llm_vs_raw_mean_sim_delta": 0.084,
+      "title_llm_vs_raw_improved_count": 32,
+      "same_occ_code_raw_vs_llm_pct": 8.33,
+      "same_sub_major_raw_vs_llm_pct": 27.78,
+      "same_lds_group_raw_vs_llm_pct": 50.0,
+      "same_lds_group_llm_vs_title_llm_pct": 83.33
+    }
+  }
+}

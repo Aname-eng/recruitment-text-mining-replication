@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>协作与复现上手指南 — 张星民等（2025）非结构化招聘文本处理复现</title>
+<style>
+  :root { --bg:#f8fafc; --card:#fff; --text:#0f172a; --muted:#475569; --border:#e2e8f0; --primary:#1d4ed8; --ok:#15803d; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Microsoft YaHei","PingFang SC",sans-serif; background:var(--bg); color:var(--text); line-height:1.65; }
+  .container { max-width:1080px; margin:0 auto; padding:28px 22px 60px; }
+  header { background:linear-gradient(135deg,#0f172a 0%,#1e3a8a 100%); color:#fff; padding:26px 30px; border-radius:12px; margin-bottom:22px; }
+  header h1 { margin:0 0 8px; font-size:22px; }
+  header p { margin:4px 0; color:#cbd5e1; font-size:13.5px; }
+  section { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:20px 24px; margin-bottom:20px; }
+  h2 { margin:0 0 12px; font-size:17.5px; border-bottom:2px solid #eff6ff; padding-bottom:8px; }
+  h3 { margin:14px 0 8px; font-size:14.5px; }
+  pre { background:#0f172a; color:#e2e8f0; padding:13px 16px; border-radius:8px; overflow-x:auto; font-size:12.8px; line-height:1.5; }
+  code { background:#f1f5f9; padding:1px 5px; border-radius:4px; font-size:12.5px; }
+  pre code { background:none; padding:0; color:inherit; }
+  table { width:100%; border-collapse:collapse; font-size:13px; margin-top:8px; }
+  th, td { border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1f5f9; font-weight:600; }
+  .callout { background:#eff6ff; border-left:4px solid var(--primary); padding:12px 16px; border-radius:6px; margin-top:12px; font-size:13px; }
+  .ok-box { background:#f0fdf4; border-left:4px solid var(--ok); padding:12px 16px; border-radius:6px; margin-top:12px; font-size:13px; }
+  ul, ol { margin:6px 0 0 20px; padding:0; }
+  li { margin-bottom:6px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>非结构化招聘文本处理方法复现 — 协作与本地上手指南</h1>
+    <p>目标论文：张星民、张建清、刘小慧、吴新雨（《数量经济技术经济研究》2025年第9期，72–93页）</p>
+    <p>目标任务：基于已有两阶段本地代码与基础数据，继续在本地 Python 中扩样验证复现情况并开展人工标注正确率评测</p>
+  </header>
+
+  <section>
+    <h2>一、仓库已包含的基础成果（开箱可用，免重复跑）</h2>
+    <table>
+      <thead><tr><th>路径</th><th>内容说明</th><th>用途</th></tr></thead>
+      <tbody>
+        <tr><td><code>text_mining_pipeline/outputs/dadian_2022_occupations.parquet</code></td><td>从 570 页《大典(2022)》解析的 1,636 个标准职业表（含 97 数字职业 <code>S</code>、110 绿色职业 <code>L</code>）</td><td>直接复用，无需重新解析 PDF</td></tr>
+        <tr><td><code>text_mining_pipeline/outputs/dadian_2022_tasks_embeddings.npy</code><br/><code>dadian_2022_named_tasks_embeddings.npy</code></td><td>离线原版 SBERT 编码好的全量 1,636 职业句向量缓存</td><td>直接加载，省去每次约 5 分钟 CPU 编码</td></tr>
+        <tr><td><code>text_mining_pipeline/data/stratified_sample_60.csv</code></td><td>跨 12 个证监会行业的 60 条非金融 A 股真实招聘分层样本（按行业轮转排序）</td><td>每 12 条完整覆盖 12 行业</td></tr>
+        <tr><td><code>text_mining_pipeline/outputs/stage1_rewrites_v2_tasks.jsonl</code></td><td>前 36 条按论文附录附表 2 示范输出的阶段一重写断点缓存</td><td>跑 <code>--limit 60</code> 时自动跳过前 36 条，从第 37 条续跑</td></tr>
+        <tr><td><code>text_mining_pipeline/outputs/非结构化文本处理方法复现实验报告.html</code></td><td>36 条样本的三策略消融实测报告（附表 2 对齐 + 附表 3 LDS 二分）</td><td>浏览器打开直接检视现有基线效果</td></tr>
+        <tr><td><code>text_mining_pipeline/templates/manual_eval_template_36.csv</code></td><td>隐藏预测结果的 36 条人工盲标模板</td><td>Excel 填入人工标准答案后用于自动算正确率</td></tr>
+        <tr><td><code>recruitment_replication_audit/outputs/论文变量复刻可行性审计报告.html</code><br/><code>firm_year_panel_2014_2022.parquet</code></td><td>全量 900 万行招聘数据的质量体检报告与 34,847 行企业-年面板底座</td><td>了解 2014–2015 断档、尾行水印与平台切换陷阱</td></tr>
+      </tbody>
+    </table>
+    <div class="callout">
+      <strong>大文件分流说明：</strong>原始招聘 RAR 压缩包、<code>大典.pdf</code>、<code>附录.docx</code>、<code>回归代码.do</code> 已通过聊天工具单独发送；如需重新解析或重跑全量审计，放入仓库根目录新建的 <code>raw_data/</code> 目录即可。大模型权重（超出 GitHub 100 MB 单文件限制）通过下方国内镜像脚本一键拉取。
+    </div>
+  </section>
+
+  <section>
+    <h2>二、本地 Python 快速复现（三步跑通）</h2>
+    <h3>第 1 步：克隆仓库并安装 Python 依赖（走清华源）</h3>
+    <pre><code>git clone https://github.com/Aname-eng/recruitment-text-mining-replication.git
+cd recruitment-text-mining-replication
+pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple</code></pre>
+
+    <h3>第 2 步：从中国镜像站一键下载开源模型（直连不走代理，支持断点续传）</h3>
+    <pre><code># 方案1：完整下载 Qwen2.5-7B-Q4_K_M (4.36GB) + 精简版 SBERT (1.05GB) + Windows Vulkan 运行程序 (37MB)
+python scripts/download_models_cn.py --all
+
+# 方案2：如果电脑内存较小，可改下 3B 版本（约 1.96GB）
+python scripts/download_models_cn.py --llm --llm-size 3b --sbert --runtime</code></pre>
+    <p style="font-size:13px;color:var(--muted);">注：该脚本自动跳过 SBERT 仓库中 9.3 GB 的重复 ONNX/OpenVINO/TF 文件；若使用 NVIDIA 显卡或 macOS/Linux，可自行安装对应平台的 <code>llama.cpp</code> 并通过 <code>--llama-server</code> 指定路径。</p>
+
+    <h3>第 3 步：运行单元测试并从第 37 条续跑到 60 条（或自定义新抽样）</h3>
+    <pre><code># 先验证本地环境与单元测试（预期全部通过）
+python -m pytest text_mining_pipeline/tests recruitment_replication_audit/tests -v
+
+# 接续现有 36 条断点缓存，补跑第 37–60 条并重新生成消融与 LDS 评测报告
+python text_mining_pipeline/scripts/run_replication_exp.py --limit 60
+
+# 若机器无 GPU 加速，改用纯 CPU 推理：
+python text_mining_pipeline/scripts/run_replication_exp.py --limit 60 --n-gpu-layers 0</code></pre>
+  </section>
+
+  <section>
+    <h2>三、如何测“正确率”：人工盲标 + 自动打分</h2>
+    <ol>
+      <li>用 Excel 打开 <code>text_mining_pipeline/templates/manual_eval_template_36.csv</code>（若已扩跑到 60 条，可先运行 <code>python text_mining_pipeline/scripts/evaluate_accuracy.py --export-template --pred text_mining_pipeline/outputs/experiment_details_60.csv --gold text_mining_pipeline/templates/manual_eval_template_60.csv</code> 生成 60 条盲标表）。</li>
+      <li>参照论文附录附表 3，在 <code>gold_lds_group</code> 列逐条填入 <code>非常规劳动力</code> 或 <code>常规劳动力</code>（选填 <code>gold_sub_major_code</code> 如 <code>2-02</code>）。附表 3 速查：
+        <ul>
+          <li><strong>非常规劳动力（10 个中类）</strong>：<code>2-01</code> 科研、<code>2-02</code> 工程技术、<code>2-03</code> 农业技术、<code>2-04</code> 飞机船舶技术、<code>2-05</code> 卫生专业技术、<code>1-06</code> 企事业单位负责人、<code>2-06</code> 经济金融专业、<code>2-07</code> 法律监察、<code>2-09</code> 文艺体育、<code>2-10</code> 新闻出版文化。</li>
+          <li><strong>常规劳动力（52 个中类）</strong>：<code>3-01/3-02</code> 行政与安防辅助、<code>4-01</code>～<code>4-14</code> 商业/物流/餐饮/IT服务(<code>4-04</code>)/金融服务(<code>4-05</code>)/房产/人力商务(<code>4-07</code>)/技术辅助(<code>4-08</code>)等、<code>5-01</code>～<code>5-05</code> 农林牧渔生产、<code>6-01</code>～<code>6-31</code> 全部生产制造及辅助人员。</li>
+        </ul>
+      </li>
+      <li>保存后运行自动评测脚本，一键输出方案 A / B / C 的准确率、Macro-F1、2×2 混淆矩阵及各相似度阈值（0.70 / 0.75 / 0.80 / 0.85）下的准确率—覆盖率权衡报告：</li>
+    </ol>
+    <pre><code>python text_mining_pipeline/scripts/evaluate_accuracy.py ^
+  --gold text_mining_pipeline/templates/manual_eval_template_36.csv ^
+  --pred text_mining_pipeline/outputs/experiment_details_36.csv</code></pre>
+    <div class="ok-box">
+      评测完成后将生成 <code>text_mining_pipeline/outputs/人工核验准确率评测报告.html</code> 与 <code>manual_accuracy_report.json</code>，包含全部错分案例明细。
+    </div>
+  </section>
+
+  <section>
+    <h2>四、现有基线实测数字与重点关注方向</h2>
+    <ul>
+      <li><strong>现有 36 条实测基线（附表 2 + 附表 3 对齐）</strong>：方案 A（无 LLM 直配）均值 0.7110、≥0.80 保留 11.1%、LDS 比值 0.346；方案 B（附表 2 原法）均值 0.8019、≥0.80 保留 61.1%、LDS 比值 0.833；方案 C（岗位名+任务）均值 0.7950、≥0.80 保留 55.6%、Top1–Top2 间隔提升至 0.0251、LDS 比值 0.818（论文附表 4 均值参考：0.919）。</li>
+      <li><strong>建议重点验证的方向</strong>：① 对比 <code>0.75</code> 与 <code>0.80</code> 两个阈值下的真实人工准确率与召回率权衡；② 对比方案 B 与方案 C 在人工标注下的真实准确率差异；③ 若显卡算力充足，可测试“中文向量模型（如 <code>BAAI/bge-base-zh-v1.5</code>）Top-5 召回 + LLM 单选判别”是否进一步提升准确率与吞吐。</li>
+      <li><strong>Git 提交规范</strong>：<code>.gitignore</code> 已自动屏蔽大模型权重、RAR、PDF 与缓存，提交新实验结果与标注 CSV 时请保持仓库轻量化。</li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>上市公司招聘大数据复刻两篇论文变量可行性审计报告</title>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+    --primary: #1d4ed8;
+    --danger: #b91c1c;
+    --danger-bg: #fef2f2;
+    --warn: #b45309;
+    --warn-bg: #fffbeb;
+    --ok: #15803d;
+    --ok-bg: #f0fdf4;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Microsoft YaHei", "PingFang SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .container { max-width: 1240px; margin: 0 auto; padding: 28px 24px 60px; }
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 100%);
+    color: #fff;
+    padding: 28px 32px;
+    border-radius: 12px;
+    margin-bottom: 24px;
+  }
+  header h1 { margin: 0 0 8px; font-size: 24px; font-weight: 700; }
+  header p { margin: 4px 0; color: #cbd5e1; font-size: 14px; }
+  .verdict-box {
+    background: var(--danger-bg);
+    border-left: 5px solid var(--danger);
+    padding: 18px 22px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+  }
+  .verdict-box h2 { margin: 0 0 8px; font-size: 18px; color: var(--danger); }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .kpi {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 16px 18px;
+  }
+  .kpi .label { font-size: 12px; color: var(--muted); }
+  .kpi .value { font-size: 22px; font-weight: 700; margin: 6px 0 4px; color: var(--text); }
+  .kpi .sub { font-size: 12px; color: var(--muted); }
+  .kpi.danger .value { color: var(--danger); }
+  .kpi.warn .value { color: var(--warn); }
+  .kpi.ok .value { color: var(--ok); }
+  section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 22px;
+  }
+  h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    border-bottom: 2px solid #eff6ff;
+    padding-bottom: 8px;
+    color: #0f172a;
+  }
+  h3 { margin: 16px 0 8px; font-size: 15px; color: #1e293b; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+  th, td { border: 1px solid var(--border); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #f1f5f9; font-weight: 600; color: #1e293b; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  tr.row-danger { background: #fef2f2; }
+  tr.row-warn { background: #fffbeb; }
+  .table-wrap { overflow-x: auto; }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .badge-danger { background: #fee2e2; color: #991b1b; }
+  .badge-warn { background: #fef3c7; color: #92400e; }
+  .badge-ok { background: #dcfce7; color: #166534; }
+  .muted { color: var(--muted); }
+  .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(420px, 1fr)); gap: 18px; }
+  ul { margin: 6px 0 0 18px; padding: 0; }
+  li { margin-bottom: 6px; }
+  code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+  .callout {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    padding: 12px 16px;
+    border-radius: 6px;
+    margin-top: 12px;
+    font-size: 13px;
+  }
+  footer { text-align: center; color: var(--muted); font-size: 12px; margin-top: 28px; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>上市公司招聘大数据复刻两篇论文变量可行性审计报告</h1>
+    <p>对标论文1：外部技术断供、工作任务与企业劳动力需求结构（张星民、张建清、刘小慧、吴新雨，《数量经济技术经济研究》2025年第9期，72-93页）</p>
+    <p>对标论文2：大国战略竞争下的新质人才需求：来自大模型数据挖掘的证据（张建清、张星民、伍骏骞，《世界经济》2025年第9期，117-145页）</p>
+    <p>审计口径：对两份 RAR 压缩包内 100% 全量 CSV 记录（合并表 8,996,146 条、13 个分年份 CSV 8,996,154 条）执行 DuckDB 全量扫描验证 | 生成时间：2026-11-26 19:41:56</p>
+  </header>
+
+  <div class="verdict-box">
+    <h2>核心结论：当前数据仅能支撑“2016–2022年招聘侧被解释变量的原始文本底座”，尚无法直接完整复刻两篇论文的变量体系</h2>
+    <ul>
+      <li><strong>时间跨度存在硬缺口（2014–2015年实质断档）：</strong>两篇论文样本期均为 2014–2022 年；现有数据中 2014 年仅 <strong>32 条</strong>（9家代码、1家非金融沪深A股本身）、2015 年仅 <strong>73 条</strong>（23家代码、3家非金融沪深A股本身），且多条记录结束年份标注为 2020 年，属于后期抓取的长期挂网历史岗位。有效面板实际始于 <strong>2016 年</strong>。</li>
+      <li><strong>数据体量与平台来源存在结构性断层：</strong>两篇论文原始招聘数据超 2,100 万条（预处理约 820 万条、大模型匹配后 7,011,365 条）；现有数据 2014–2022 年原始记录为 <strong>7,348,619 条</strong>（去重且含有效文本 <strong>6,921,794 条</strong>）。此外，各年份采集平台发生明显切换，<strong>2022 年 99.27% 的记录集中于单一脱敏平台（平台4）</strong>，导致非金融沪深 A 股上市公司本身覆盖数从 2021 年的 4,202 家下降至 2022 年的 1,759 家。</li>
+      <li><strong>核心被解释变量（<code>LDS</code>、<code>NT</code>）缺外部字典与算力，其余解释/控制/机制变量均未包含：</strong>现有数据具备高完整度的<code>招聘岗位</code>与<code>职位描述</code>文本（2014–2022 年 ≥15 字有效文本占比 <strong>99.20%</strong>），但缺少《中华人民共和国职业分类大典（2022年版）》1,639 职业文本、两篇论文在线附录中的完整国标职业映射表（五类职业附表3、89个新质小类码表、CET与数字技术码表）以及 CUDA GPU 推理算力（当前主机仅配备 Intel 核显）。制裁清单、企业财报与治理指标、城市宏观指标、CEPII-BACI 贸易与供应链数据均需从外部数据库补齐。</li>
+      <li><strong>样本清洗存在多项结构陷阱：</strong>分年份 CSV 中有 8 个文件存在无名第 24 列水印与尾部广告垃圾行；<code>关联股票代码</code> 包含 260 家北交所与 20 家 B 股，且 2016–2018 年记录中已出现大量后续年份才开设板块的股票代码（如 2016 年即出现 449 家科创板 688/689 代码与 193 家北交所代码），实证存在按后期上市公司名录向前回溯匹配上市前记录的现象；<code>招聘人数</code> 缺失或模糊占比达 <strong>47.76%</strong>，需按岗位条数汇总。</li>
+    </ul>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi">
+      <div class="label">2014–2022 原始招聘记录</div>
+      <div class="value">7,348,619</div>
+      <div class="sub">论文口径：超 2,100 万条（差近 2/3）</div>
+    </div>
+    <div class="kpi ok">
+      <div class="label">2014–2022 去重有效文本</div>
+      <div class="value">6,921,794</div>
+      <div class="sub">有效文本率 99.20%；全局唯一模板 6,537,209 条</div>
+    </div>
+    <div class="kpi danger">
+      <div class="label">2014 / 2015 年记录数</div>
+      <div class="value">32 / 73 条</div>
+      <div class="sub">2014–2022 全期平衡面板企业仅 6 家</div>
+    </div>
+    <div class="kpi warn">
+      <div class="label">非金融沪深 A 股企业-年（全关系）</div>
+      <div class="value">32,496</div>
+      <div class="sub">仅上市公司本身口径：24,996（论文2表2为22,256）</div>
+    </div>
+    <div class="kpi warn">
+      <div class="label">2016–2022 连续7年平衡企业</div>
+      <div class="value">3,328 家</div>
+      <div class="sub">同时含 2016 与 2017 事前样本：4,581 家</div>
+    </div>
+    <div class="kpi danger">
+      <div class="label">招聘人数无效/模糊占比</div>
+      <div class="value">47.8%</div>
+      <div class="sub">含空值、若干、不限、0、短横线，需按岗位条数汇总</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>一、分年份体量、覆盖度与字段质量全量体检</h2>
+    <p class="muted">下图及表格基于合并表 <code>上市公司招聘大数据2014-2026.3.csv</code> 全量统计，并与 <code>分年份保存数据.rar</code> 中 13 个分年份 CSV 逐年对账。红色行标示实质断档年份，黄色行标示单一平台集中度异常年份。</p>
+    <div style="margin:14px 0;"><svg viewBox="0 0 920 310" width="100%" role="img" aria-label="分年份招聘记录数与覆盖非金融A股公司数" style="max-width:920px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;">
+<line x1="64" y1="268.0" x2="862" y2="268.0" stroke="#e2e8f0" stroke-dasharray="3,3" />
+<text x="56" y="272.0" text-anchor="end" font-size="11" fill="#64748b">0万</text>
+<text x="870" y="272.0" text-anchor="start" font-size="11" fill="#b45309">0家</text>
+<line x1="64" y1="208.0" x2="862" y2="208.0" stroke="#e2e8f0" stroke-dasharray="3,3" />
+<text x="56" y="212.0" text-anchor="end" font-size="11" fill="#64748b">54万</text>
+<text x="870" y="212.0" text-anchor="start" font-size="11" fill="#b45309">1238家</text>
+<line x1="64" y1="148.0" x2="862" y2="148.0" stroke="#e2e8f0" stroke-dasharray="3,3" />
+<text x="56" y="152.0" text-anchor="end" font-size="11" fill="#64748b">107万</text>
+<text x="870" y="152.0" text-anchor="start" font-size="11" fill="#b45309">2475家</text>
+<line x1="64" y1="88.0" x2="862" y2="88.0" stroke="#e2e8f0" stroke-dasharray="3,3" />
+<text x="56" y="92.0" text-anchor="end" font-size="11" fill="#64748b">161万</text>
+<text x="870" y="92.0" text-anchor="start" font-size="11" fill="#b45309">3712家</text>
+<line x1="64" y1="28.0" x2="862" y2="28.0" stroke="#e2e8f0" stroke-dasharray="3,3" />
+<text x="56" y="32.0" text-anchor="end" font-size="11" fill="#64748b">214万</text>
+<text x="870" y="32.0" text-anchor="start" font-size="11" fill="#b45309">4950家</text>
+<rect x="64.0" y="28" width="552.5" height="240" fill="#eff6ff" opacity="0.55" />
+<text x="340.2" y="42" text-anchor="middle" font-size="11" fill="#1d4ed8" font-weight="600">论文样本期（2014–2022）</text>
+<rect x="77.5" y="268.0" width="34.4" height="2.0" fill="#dc2626" rx="3"><title>2014年: 32条, 非金融A股8家</title></rect>
+<text x="94.7" y="263.0" text-anchor="middle" font-size="10" fill="#1e293b">32条</text>
+<text x="94.7" y="294" text-anchor="middle" font-size="11" fill="#334155">2014</text>
+<rect x="138.9" y="268.0" width="34.4" height="2.0" fill="#dc2626" rx="3"><title>2015年: 73条, 非金融A股22家</title></rect>
+<text x="156.1" y="263.0" text-anchor="middle" font-size="10" fill="#1e293b">73条</text>
+<text x="156.1" y="294" text-anchor="middle" font-size="11" fill="#334155">2015</text>
+<rect x="200.3" y="188.8" width="34.4" height="79.2" fill="#2563eb" rx="3"><title>2016年: 707,713条, 非金融A股4,625家</title></rect>
+<text x="217.5" y="183.8" text-anchor="middle" font-size="10" fill="#1e293b">70.8万</text>
+<text x="217.5" y="294" text-anchor="middle" font-size="11" fill="#334155">2016</text>
+<rect x="261.7" y="28.0" width="34.4" height="240.0" fill="#2563eb" rx="3"><title>2017年: 2,144,644条, 非金融A股4,847家</title></rect>
+<text x="278.8" y="40.0" text-anchor="middle" font-size="10" fill="#1e293b">214.5万</text>
+<text x="278.8" y="294" text-anchor="middle" font-size="11" fill="#334155">2017</text>
+<rect x="323.0" y="90.7" width="34.4" height="177.3" fill="#2563eb" rx="3"><title>2018年: 1,584,088条, 非金融A股4,831家</title></rect>
+<text x="340.2" y="85.7" text-anchor="middle" font-size="10" fill="#1e293b">158.4万</text>
+<text x="340.2" y="294" text-anchor="middle" font-size="11" fill="#334155">2018</text>
+<rect x="384.4" y="189.1" width="34.4" height="78.9" fill="#2563eb" rx="3"><title>2019年: 704,761条, 非金融A股4,627家</title></rect>
+<text x="401.6" y="184.1" text-anchor="middle" font-size="10" fill="#1e293b">70.5万</text>
+<text x="401.6" y="294" text-anchor="middle" font-size="11" fill="#334155">2019</text>
+<rect x="445.8" y="171.9" width="34.4" height="96.1" fill="#2563eb" rx="3"><title>2020年: 858,405条, 非金融A股4,697家</title></rect>
+<text x="463.0" y="166.9" text-anchor="middle" font-size="10" fill="#1e293b">85.8万</text>
+<text x="463.0" y="294" text-anchor="middle" font-size="11" fill="#334155">2020</text>
+<rect x="507.2" y="156.9" width="34.4" height="111.1" fill="#2563eb" rx="3"><title>2021年: 992,789条, 非金融A股4,950家</title></rect>
+<text x="524.4" y="151.9" text-anchor="middle" font-size="10" fill="#1e293b">99.3万</text>
+<text x="524.4" y="294" text-anchor="middle" font-size="11" fill="#334155">2021</text>
+<rect x="568.6" y="228.1" width="34.4" height="39.9" fill="#2563eb" rx="3"><title>2022年: 356,114条, 非金融A股3,889家</title></rect>
+<text x="585.8" y="223.1" text-anchor="middle" font-size="10" fill="#1e293b">35.6万</text>
+<text x="585.8" y="294" text-anchor="middle" font-size="11" fill="#334155">2022</text>
+<rect x="630.0" y="240.3" width="34.4" height="27.7" fill="#94a3b8" rx="3"><title>2023年: 247,937条, 非金融A股4,434家</title></rect>
+<text x="647.2" y="235.3" text-anchor="middle" font-size="10" fill="#1e293b">24.8万</text>
+<text x="647.2" y="294" text-anchor="middle" font-size="11" fill="#334155">2023</text>
+<rect x="691.4" y="193.9" width="34.4" height="74.1" fill="#94a3b8" rx="3"><title>2024年: 662,161条, 非金融A股4,551家</title></rect>
+<text x="708.5" y="188.9" text-anchor="middle" font-size="10" fill="#1e293b">66.2万</text>
+<text x="708.5" y="294" text-anchor="middle" font-size="11" fill="#334155">2024</text>
+<rect x="752.7" y="196.0" width="34.4" height="72.0" fill="#94a3b8" rx="3"><title>2025年: 643,827条, 非金融A股4,708家</title></rect>
+<text x="769.9" y="191.0" text-anchor="middle" font-size="10" fill="#1e293b">64.4万</text>
+<text x="769.9" y="294" text-anchor="middle" font-size="11" fill="#334155">2025</text>
+<rect x="814.1" y="257.5" width="34.4" height="10.5" fill="#94a3b8" rx="3"><title>2026年: 93,602条, 非金融A股3,327家</title></rect>
+<text x="831.3" y="252.5" text-anchor="middle" font-size="10" fill="#1e293b">9.4万</text>
+<text x="831.3" y="294" text-anchor="middle" font-size="11" fill="#334155">2026</text>
+<polyline fill="none" stroke="#d97706" stroke-width="2.2" points="94.7,267.6 156.1,266.9 217.5,43.8 278.8,33.0 340.2,33.8 401.6,43.7 463.0,40.3 524.4,28.0 585.8,79.4 647.2,53.0 708.5,47.3 769.9,39.7 831.3,106.7" />
+<circle cx="94.7" cy="267.6" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"><title>2014年覆盖非金融A股: 8家</title></circle>
+<circle cx="156.1" cy="266.9" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"><title>2015年覆盖非金融A股: 22家</title></circle>
+<circle cx="217.5" cy="43.8" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"><title>2016年覆盖非金融A股: 4625家</title></circle>
+<circle cx="278.8" cy="33.0" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"><title>2017年覆盖非金融A股: 4847家</title></circle>
+<circle cx="340.2" cy="33.8" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"><title>2018年覆盖非金融A股: 4831家</title></circle>
+<circle cx="401.6" cy="43.7" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"><title>2019年覆盖非金融A股: 4627家</title></circle>
+<circle cx="463.0" cy="40.3" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"><title>2020年覆盖非金融A股: 4697家</title></circle>
+<circle cx="524.4" cy="28.0" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"><title>2021年覆盖非金融A股: 4950家</title></circle>
+<circle cx="585.8" cy="79.4" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"><title>2022年覆盖非金融A股: 3889家</title></circle>
+<circle cx="647.2" cy="53.0" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"><title>2023年覆盖非金融A股: 4434家</title></circle>
+<circle cx="708.5" cy="47.3" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"><title>2024年覆盖非金融A股: 4551家</title></circle>
+<circle cx="769.9" cy="39.7" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"><title>2025年覆盖非金融A股: 4708家</title></circle>
+<circle cx="831.3" cy="106.7" r="3.6" fill="#d97706" stroke="#fff" stroke-width="1.2"><title>2026年覆盖非金融A股: 3327家</title></circle>
+<rect x="64" y="6" width="12" height="10" fill="#2563eb" rx="2" /><text x="80" y="15" font-size="11" fill="#334155">2016–2022记录数</text><rect x="184" y="6" width="12" height="10" fill="#dc2626" rx="2" /><text x="200" y="15" font-size="11" fill="#991b1b">2014–2015断档年</text><rect x="309" y="6" width="12" height="10" fill="#94a3b8" rx="2" /><text x="325" y="15" font-size="11" fill="#475569">2023–2026窗口外</text><line x1="434" y1="11" x2="454" y2="11" stroke="#d97706" stroke-width="2.5" /><text x="460" y="15" font-size="11" fill="#b45309">非金融沪深A股公司数（右轴）</text>
+</svg></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>年份</th>
+            <th class="num">合并表记录数</th>
+            <th class="num">分年表差值</th>
+            <th class="num">总关联代码数</th>
+            <th class="num">非金融沪深A股（全关系）</th>
+            <th class="num">非金融沪深A股（仅本身）</th>
+            <th class="num">有效文本率（≥15字）</th>
+            <th class="num">招聘类别 / 初级分类缺失</th>
+            <th class="num">招聘人数无效占比</th>
+            <th class="num">活跃平台数（首位平台占比）</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class='row-danger'><td><strong>2014</strong></td><td class='num'>32</td><td class='num'>+0</td><td class='num'>9</td><td class='num'>8</td><td class='num'>1</td><td class='num'>100.00%</td><td class='num'>87.5% / 12.5%</td><td class='num'>62.5%</td><td class='num'>2（平台64: 87.5%）</td></tr><tr class='row-danger'><td><strong>2015</strong></td><td class='num'>73</td><td class='num'>+0</td><td class='num'>23</td><td class='num'>22</td><td class='num'>3</td><td class='num'>100.00%</td><td class='num'>69.9% / 27.4%</td><td class='num'>41.1%</td><td class='num'>4（平台64: 69.9%）</td></tr><tr class=''><td><strong>2016</strong></td><td class='num'>707,713</td><td class='num'>+1</td><td class='num'>4,962</td><td class='num'>4,625</td><td class='num'>3,674</td><td class='num'>98.78%</td><td class='num'>25.7% / 93.4%</td><td class='num'>60.2%</td><td class='num'>69（平台94: 24.2%）</td></tr><tr class=''><td><strong>2017</strong></td><td class='num'>2,144,644</td><td class='num'>+1</td><td class='num'>5,207</td><td class='num'>4,847</td><td class='num'>4,085</td><td class='num'>98.35%</td><td class='num'>99.2% / 96.8%</td><td class='num'>49.7%</td><td class='num'>84（平台11: 27.5%）</td></tr><tr class=''><td><strong>2018</strong></td><td class='num'>1,584,088</td><td class='num'>+1</td><td class='num'>5,198</td><td class='num'>4,831</td><td class='num'>3,987</td><td class='num'>99.58%</td><td class='num'>32.2% / 57.9%</td><td class='num'>75.3%</td><td class='num'>87（平台11: 23.8%）</td></tr><tr class=''><td><strong>2019</strong></td><td class='num'>704,761</td><td class='num'>+1</td><td class='num'>4,948</td><td class='num'>4,627</td><td class='num'>3,612</td><td class='num'>99.99%</td><td class='num'>18.9% / 8.6%</td><td class='num'>33.7%</td><td class='num'>65（平台11: 27.0%）</td></tr><tr class=''><td><strong>2020</strong></td><td class='num'>858,405</td><td class='num'>+1</td><td class='num'>5,030</td><td class='num'>4,697</td><td class='num'>3,714</td><td class='num'>99.98%</td><td class='num'>16.1% / 8.7%</td><td class='num'>24.4%</td><td class='num'>54（平台59: 56.4%）</td></tr><tr class=''><td><strong>2021</strong></td><td class='num'>992,789</td><td class='num'>+1</td><td class='num'>5,326</td><td class='num'>4,950</td><td class='num'>4,202</td><td class='num'>99.33%</td><td class='num'>48.0% / 55.8%</td><td class='num'>37.7%</td><td class='num'>42（平台28: 34.3%）</td></tr><tr class='row-warn'><td><strong>2022</strong></td><td class='num'>356,114</td><td class='num'>+0</td><td class='num'>4,144</td><td class='num'>3,889</td><td class='num'>1,759</td><td class='num'>99.62%</td><td class='num'>98.9% / 0.7%</td><td class='num'>0.7%</td><td class='num'>3（平台4: 99.3%）</td></tr><tr class=''><td><strong>2023</strong></td><td class='num'>247,937</td><td class='num'>+0</td><td class='num'>4,732</td><td class='num'>4,434</td><td class='num'>2,898</td><td class='num'>99.63%</td><td class='num'>71.2% / 26.5%</td><td class='num'>26.5%</td><td class='num'>4（平台4: 73.5%）</td></tr><tr class=''><td><strong>2024</strong></td><td class='num'>662,161</td><td class='num'>+1</td><td class='num'>4,888</td><td class='num'>4,551</td><td class='num'>3,281</td><td class='num'>99.88%</td><td class='num'>0.0% / 43.6%</td><td class='num'>97.2%</td><td class='num'>4（平台2: 57.8%）</td></tr><tr class=''><td><strong>2025</strong></td><td class='num'>643,827</td><td class='num'>+1</td><td class='num'>5,050</td><td class='num'>4,708</td><td class='num'>3,655</td><td class='num'>99.90%</td><td class='num'>1.2% / 48.3%</td><td class='num'>77.9%</td><td class='num'>4（平台2: 60.5%）</td></tr><tr class=''><td><strong>2026</strong></td><td class='num'>93,602</td><td class='num'>+0</td><td class='num'>3,546</td><td class='num'>3,327</td><td class='num'>2,223</td><td class='num'>99.94%</td><td class='num'>0.1% / 13.8%</td><td class='num'>76.5%</td><td class='num'>2（平台2: 78.9%）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <strong>时间字段与早期样本核验：</strong>全量扫描显示 2014–2026 年所有记录的 <code>招聘发布日期</code> 前四位与 <code>招聘发布年份</code> 跨年错配数为 <strong>0</strong> 条。2014 与 2015 年的零星记录明细见第三节表 4，其中大量记录的 <code>招聘结束年份</code> 为 <code>2020.0</code>，属于 2020 年前后抓取的长期挂网历史岗位，反映早期样本采集缺失。
+    </div>
+  </section>
+
+  <section>
+    <h2>二、两份压缩包一致性、结构异常与数据来源核查</h2>
+    <div class="two-col">
+      <div>
+        <h3>1. 合并包 vs 分年份包对账</h3>
+        <ul>
+          <li>两份压缩包底层数据同源：合并 CSV 共 <strong>8,996,146 条</strong>，13 个分年份 CSV 合计 <strong>8,996,154 条</strong>，多出的 <strong>8 行</strong> 全部来自 2016–2021、2024–2025 这 8 个分年份文件末尾各附加的 1 行广告垃圾行。</li>
+          <li>合并 CSV 的第 19 列 <code>来源平台</code> 中有 8,986,146 条填充为统一水印 <code>马克数据网</code>，脱敏后的招聘渠道编号记录在 <code>来源</code> 列（平台1–平台94）。</li>
+          <li>抽查 2014、2015 年 <code>.dta</code> 文件与对应 <code>.csv</code> 文件行列数及职位描述字符上限（682 字、690 字）完全一致；工程处理优先读取合并 CSV 并丢弃 <code>来源平台</code> 水印列。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>2. 分年份 CSV 尾标垃圾行与无名第 24 列明细</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>文件名</th>
+                <th class="num">行数</th>
+                <th class="num">第24列非空行</th>
+                <th>水印文本</th>
+                <th>末尾广告垃圾行</th>
+              </tr>
+            </thead>
+            <tbody><tr><td>上市公司招聘数据2016.csv</td><td class='num'>707,714</td><td class='num'>1</td><td>数 据 来 自 马 克 数 据 网</td><td>是（更多数据，尽在“马克数据网”）</td></tr><tr><td>上市公司招聘数据2017.csv</td><td class='num'>2,144,645</td><td class='num'>1</td><td>数 据 来 自 马 克 数 据 网</td><td>是（更多数据，尽在“马克数据网”）</td></tr><tr><td>上市公司招聘数据2018.csv</td><td class='num'>1,584,089</td><td class='num'>1</td><td>数 据 来 自 马 克 数 据 网</td><td>是（更多数据，尽在“马克数据网”）</td></tr><tr><td>上市公司招聘数据2019.csv</td><td class='num'>704,762</td><td class='num'>1</td><td>数 据 来 自 马 克 数 据 网</td><td>是（更多数据，尽在“马克数据网”）</td></tr><tr><td>上市公司招聘数据2020.csv</td><td class='num'>858,406</td><td class='num'>1</td><td>数 据 来 自 马 克 数 据 网</td><td>是（更多数据，尽在“马克数据网”）</td></tr><tr><td>上市公司招聘数据2021.csv</td><td class='num'>992,790</td><td class='num'>1</td><td>数 据 来 自 马 克 数 据 网</td><td>是（更多数据，尽在“马克数据网”）</td></tr><tr><td>上市公司招聘数据2024.csv</td><td class='num'>662,162</td><td class='num'>1</td><td>数 据 来 自 马 克 数 据 网</td><td>是（更多数据，尽在“马克数据网”）</td></tr><tr><td>上市公司招聘数据2025.csv</td><td class='num'>643,828</td><td class='num'>1</td><td>数 据 来 自 马 克 数 据 网</td><td>是（更多数据，尽在“马克数据网”）</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>三、关联口径、板块构成与跨年平台切换诊断</h2>
+    <div class="two-col">
+      <div>
+        <h3>1. 与上市公司关系构成（子公司占比过半）</h3>
+        <table>
+          <thead>
+            <tr><th>与上市公司关系</th><th class="num">全期记录数</th><th class="num">2014–2022记录数</th><th class="num">2014–2022占比</th></tr>
+          </thead>
+          <tbody><tr><td>上市公司的子公司</td><td class='num'>4,681,410</td><td class='num'>3,880,192</td><td class='num'>52.80%</td></tr><tr><td>上市公司本身</td><td class='num'>2,819,949</td><td class='num'>2,180,382</td><td class='num'>29.67%</td></tr><tr><td>上市公司的联营企业</td><td class='num'>1,363,068</td><td class='num'>1,177,079</td><td class='num'>16.02%</td></tr><tr><td>上市公司的合营企业</td><td class='num'>131,719</td><td class='num'>110,966</td><td class='num'>1.51%</td></tr></tbody>
+        </table>
+        <p class="muted" style="font-size:12px;margin-top:8px;">仅保留“上市公司本身”（占 29.7%）会损失其余 70.3% 的招聘文本；若合并子公司（占 52.8%），需在匹配美国制裁清单与 CSMAR 合并报表口径时保持一致，并审慎评估是否剔除“联营/合营企业”（合计占 17.5%）。</p>
+      </div>
+      <div>
+        <h3>2. 股票代码板块分布与“回溯匹配”实证核查</h3>
+        <table>
+          <thead>
+            <tr><th>市场板块</th><th class="num">全期代码数</th><th class="num">2014–2022代码数</th><th class="num">2014–2022记录数</th></tr>
+          </thead>
+          <tbody><tr><td>沪市主板A股 (600/601/603/605)</td><td class='num'>1,781</td><td class='num'>1,773</td><td class='num'>2,639,514</td></tr><tr><td>深市主板/中小板A股 (000-003)</td><td class='num'>1,596</td><td class='num'>1,588</td><td class='num'>2,700,082</td></tr><tr><td>创业板A股 (300/301)</td><td class='num'>1,400</td><td class='num'>1,388</td><td class='num'>1,611,966</td></tr><tr><td>科创板A股 (688/689)</td><td class='num'>586</td><td class='num'>578</td><td class='num'>337,998</td></tr><tr><td>北交所A股 (43/83/87/92)</td><td class='num'>260</td><td class='num'>256</td><td class='num'>50,988</td></tr><tr><td>B股 (200/900)</td><td class='num'>20</td><td class='num'>20</td><td class='num'>8,071</td></tr></tbody>
+        </table>
+        <p class="muted" style="font-size:12px;margin-top:8px;">实测 2016–2018 年记录中已出现大量后期板块代码（2016 年：科创板 688/689 共 449 家、创业板 301 共 268 家、北交所 193 家；2017 年分别达 498 / 309 / 213 家；2018 年达 512 / 328 / 221 家），证明数据按后期上市公司名录向前回溯匹配了企业上市前的招聘记录。正式回归前须与 CSMAR 上市日期表内连接，剔除未上市年份、北交所（260 家）及 B 股（20 家）。</p>
+      </div>
+    </div>
+
+    <h3>3. 主力采集平台跨年轮动矩阵（前 10 大脱敏来源，2016–2025）</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>脱敏来源</th>
+            <th class="num">全期总量</th>
+            <th class='num'>2016</th><th class='num'>2017</th><th class='num'>2018</th><th class='num'>2019</th><th class='num'>2020</th><th class='num'>2021</th><th class='num'>2022</th><th class='num'>2023</th><th class='num'>2024</th><th class='num'>2025</th>
+          </tr>
+        </thead>
+        <tbody><tr><td><strong>平台4</strong></td><td class='num'>1,390,201</td><td class='num' style='background:#eff6ff;'>5.0万</td><td class='num' style='background:#dbeafe;'>11.9万</td><td class='num' style='background:#eff6ff;'>5.7万</td><td class='num' style='background:#ffffff;'>2</td><td class='num' style='background:#ffffff;'>451</td><td class='num' style='background:#dbeafe;'>23.1万</td><td class='num' style='background:#dbeafe;'>35.4万</td><td class='num' style='background:#dbeafe;'>18.2万</td><td class='num' style='background:#dbeafe;'>24.9万</td><td class='num' style='background:#dbeafe;'>12.9万</td></tr><tr><td><strong>平台11</strong></td><td class='num'>1,201,727</td><td class='num' style='background:#eff6ff;'>4.4万</td><td class='num' style='background:#dbeafe;'>59.0万</td><td class='num' style='background:#dbeafe;'>37.8万</td><td class='num' style='background:#dbeafe;'>19.1万</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td></tr><tr><td><strong>平台2</strong></td><td class='num'>1,088,753</td><td class='num' style='background:#eff6ff;'>3.5万</td><td class='num' style='background:#eff6ff;'>7.8万</td><td class='num' style='background:#dbeafe;'>11.7万</td><td class='num' style='background:#eff6ff;'>1.3万</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>157</td><td class='num' style='background:#dbeafe;'>38.3万</td><td class='num' style='background:#dbeafe;'>39.0万</td></tr><tr><td><strong>平台10</strong></td><td class='num'>783,691</td><td class='num' style='background:#eff6ff;'>4.5万</td><td class='num' style='background:#dbeafe;'>23.8万</td><td class='num' style='background:#dbeafe;'>32.3万</td><td class='num' style='background:#ffffff;'>8376</td><td class='num' style='background:#ffffff;'>31</td><td class='num' style='background:#ffffff;'>59</td><td class='num' style='background:#ffffff;'>604</td><td class='num' style='background:#eff6ff;'>5.1万</td><td class='num' style='background:#ffffff;'>607</td><td class='num' style='background:#dbeafe;'>11.7万</td></tr><tr><td><strong>平台59</strong></td><td class='num'>711,220</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#dbeafe;'>14.2万</td><td class='num' style='background:#dbeafe;'>48.4万</td><td class='num' style='background:#eff6ff;'>8.5万</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td></tr><tr><td><strong>平台13</strong></td><td class='num'>661,197</td><td class='num' style='background:#eff6ff;'>2.6万</td><td class='num' style='background:#eff6ff;'>8.6万</td><td class='num' style='background:#eff6ff;'>6.7万</td><td class='num' style='background:#dbeafe;'>16.0万</td><td class='num' style='background:#dbeafe;'>16.7万</td><td class='num' style='background:#dbeafe;'>10.9万</td><td class='num' style='background:#ffffff;'>1987</td><td class='num' style='background:#eff6ff;'>1.5万</td><td class='num' style='background:#eff6ff;'>3.0万</td><td class='num' style='background:#ffffff;'>0</td></tr><tr><td><strong>平台1</strong></td><td class='num'>625,106</td><td class='num' style='background:#eff6ff;'>6.1万</td><td class='num' style='background:#dbeafe;'>19.9万</td><td class='num' style='background:#dbeafe;'>35.9万</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>5764</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td></tr><tr><td><strong>平台28</strong></td><td class='num'>351,747</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>1824</td><td class='num' style='background:#ffffff;'>1267</td><td class='num' style='background:#ffffff;'>379</td><td class='num' style='background:#ffffff;'>7863</td><td class='num' style='background:#dbeafe;'>34.0万</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td></tr><tr><td><strong>平台9</strong></td><td class='num'>295,067</td><td class='num' style='background:#eff6ff;'>5.3万</td><td class='num' style='background:#dbeafe;'>13.5万</td><td class='num' style='background:#eff6ff;'>4.4万</td><td class='num' style='background:#eff6ff;'>1.5万</td><td class='num' style='background:#eff6ff;'>1.0万</td><td class='num' style='background:#eff6ff;'>3.8万</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td></tr><tr><td><strong>平台94</strong></td><td class='num'>171,093</td><td class='num' style='background:#dbeafe;'>17.1万</td><td class='num' style='background:#ffffff;'>131</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td><td class='num' style='background:#ffffff;'>0</td></tr></tbody>
+      </table>
+    </div>
+    <p class="muted" style="font-size:12px;margin-top:8px;">可见 2016–2018 年由平台11、平台10、平台1、平台4等共同构成；2019–2020 年切换至平台59与平台13；2021 年切换至平台28、平台4、平台72；<strong>2022 年几乎集中于单一 平台4（353,523 条，占当年 99.27%）</strong>；2024–2025 年又切回平台2与平台4。若不同平台存在白领/蓝领结构差异，跨年份额指标会产生平台选择偏误，实证时须增加平台结构稳健性检验。</p>
+
+    <div class="two-col" style="margin-top:14px;">
+      <div>
+        <h3>4. 2014 与 2015 年记录结束年份明细</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>发布年份</th><th>结束年份</th><th>脱敏来源</th><th class="num">记录数</th></tr></thead>
+            <tbody><tr><td>2014</td><td>2020.0</td><td>平台64</td><td class='num'>28</td></tr><tr><td>2014</td><td>缺失</td><td>平台9</td><td class='num'>4</td></tr><tr><td>2015</td><td>2020.0</td><td>平台64</td><td class='num'>43</td></tr><tr><td>2015</td><td>缺失</td><td>平台9</td><td class='num'>9</td></tr><tr><td>2015</td><td>2019.0</td><td>平台64</td><td class='num'>8</td></tr><tr><td>2015</td><td>2016.0</td><td>平台20</td><td class='num'>8</td></tr><tr><td>2015</td><td>2015.0</td><td>平台20</td><td class='num'>3</td></tr><tr><td>2015</td><td>2019.0</td><td>平台31</td><td class='num'>2</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3>5. 早期年份后期板块代码回溯出现统计（2014–2022）</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>发布年份</th><th class="num">科创板(688/689)</th><th class="num">创业板(301)</th><th class="num">北交所(43/83/87/92)</th></tr></thead>
+            <tbody><tr class=''><td><strong>2014</strong></td><td class='num'>0</td><td class='num'>0</td><td class='num'>0</td></tr><tr class=''><td><strong>2015</strong></td><td class='num'>0</td><td class='num'>1</td><td class='num'>0</td></tr><tr class='row-warn'><td><strong>2016</strong></td><td class='num'>449</td><td class='num'>268</td><td class='num'>193</td></tr><tr class='row-warn'><td><strong>2017</strong></td><td class='num'>498</td><td class='num'>309</td><td class='num'>213</td></tr><tr class='row-warn'><td><strong>2018</strong></td><td class='num'>512</td><td class='num'>328</td><td class='num'>221</td></tr><tr class=''><td><strong>2019</strong></td><td class='num'>492</td><td class='num'>309</td><td class='num'>180</td></tr><tr class=''><td><strong>2020</strong></td><td class='num'>518</td><td class='num'>339</td><td class='num'>197</td></tr><tr class=''><td><strong>2021</strong></td><td class='num'>566</td><td class='num'>400</td><td class='num'>233</td></tr><tr class=''><td><strong>2022</strong></td><td class='num'>429</td><td class='num'>293</td><td class='num'>143</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>四、两篇论文全部变量复刻可行性逐项对标矩阵</h2>
+    <p class="muted">按论文正文与附注定义逐项核对，严格区分：招聘侧已有文本底座但缺字典/算力的变量，以及当前数据包完全缺失的外部数据库变量。</p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="min-width:130px;">所属论文</th>
+            <th style="min-width:95px;">变量类别</th>
+            <th style="min-width:135px;">变量符号与名称</th>
+            <th style="min-width:210px;">论文定义与出处</th>
+            <th style="min-width:130px;">当前可复刻判定</th>
+            <th style="min-width:220px;">缺失的外部依赖</th>
+            <th style="min-width:220px;">本数据实测风险提示</th>
+          </tr>
+        </thead>
+        <tbody><tr><td>论文1（数量经济技术经济研究 2025）</td><td>被解释变量</td><td><code>LDS_it</code><br/><small>企业劳动力需求结构</small></td><td>非常规劳动力招聘数量 / 常规劳动力招聘数量（非常规=非常规分析型+非常规互动型；常规=常规认知型+常规操作型+非常规操作型）<br/><small class='muted'>出处：第81-83页、表1</small></td><td><span class='badge badge-warn'>部分可构造（缺核心映射/算力）</span></td><td>1) 《中华人民共和国职业分类大典（2022年版）》1639个标准职业描述文本；2) 论文附表3（在线附录）中《大典》中类—ISCO-08—O*NET五类职业完整映射表；3) ChatGLM2-6B与SBERT(paraphrase-multilingual-mpnet-base-v2)全量千万级推理算力（本机无CUDA GPU）</td><td>实测2014-2022年原始记录7,348,619条、去重且含有效文本6,921,794条（职位描述有效率99.2%）；但2014年仅32条/8家非金融A股、2015年仅73条/22家，与论文2014年起算的面板及DID事前趋势窗口存在严重断档。全关系口径非金融A股企业-年面板为32,496个（仅上市公司本身口径为25,037个）。此外，招聘人数缺失或为0占比达47.8%，需以招聘岗位条数而非招聘人数汇总。</td></tr><tr><td>论文1（数量经济技术经济研究 2025）</td><td>机制变量（招聘侧）</td><td><code>Nr_C, Nr_E, R_E</code><br/><small>新增非常规职业种类数、非常规与常规招聘需求数</small></td><td>Nr_C为企业每年新增非常规职业招聘种类数；Nr_E、R_E为非常规与常规劳动力年度招聘需求数<br/><small class='muted'>出处：第86-87页、表3(1)(3)(8)</small></td><td><span class='badge badge-warn'>部分可构造（缺核心映射/算力）</span></td><td>同LDS_it：缺《大典2022》1639职业文本、在线附录五类映射表及大模型推理算力</td><td>Nr_C依赖跨年增量比较（当年较历史既有职业的新增种类），由于2014-2015年仅32+73条记录，2016年将成为事实上的首次观测年，早期基期职业集合严重不全。</td></tr><tr><td>论文1（数量经济技术经济研究 2025）</td><td>机制变量（招聘侧）</td><td><code>CET_C, CET_E</code><br/><small>关键和新兴技术（CET）新增职业种类与招聘需求数</small></td><td>依据美国政府关键和新兴技术清单检索《大典》职业工作任务，识别CET职业并计算新增种类与招聘数<br/><small class='muted'>出处：第86页、表3(2)(4)</small></td><td><span class='badge badge-warn'>部分可构造（缺核心映射/算力）</span></td><td>除《大典2022》与大模型匹配外，额外缺少美国关键和新兴技术(CET)清单与《大典》1639职业的对应关系表</td><td>同样受2014-2015年样本断档影响。</td></tr><tr><td>论文1（数量经济技术经济研究 2025）</td><td>核心解释变量</td><td><code>Blockade_it</code><br/><small>外部技术断供虚拟变量</small></td><td>企业首次被列入美国13类涉华制裁清单（A股127家涉及6类清单）当年及之后赋1，否则为0<br/><small class='muted'>出处：第83-84页</small></td><td><span class='badge badge-danger'>不可直接复刻（缺外部数据）</span></td><td>需外部采集美国国务院、财政部、商务部、国防部历年涉华制裁清单并完成中英文实体与上市公司（含子公司）映射</td><td>招聘数据包含“上市公司本身”与“上市公司的子公司/联营/合营企业”关系字段，匹配制裁实体时需明确合并口径。</td></tr><tr><td>论文1（数量经济技术经济研究 2025）</td><td>机制与异质性变量（外部）</td><td><code>ΔIUP, ΔIQ, ΔRP, 供应链集中度, 产品多元化, 政府补贴</code><br/><small>进口管制均价/数量变化、研发营业成本比增量及三项异质性分组变量</small></td><td>CEPII-BACI行业美国管制商品价格与数量；研发费用/营业成本；前五大供应商采购占比；营收/利润超10%产品数；政府补助金额<br/><small class='muted'>出处：第86-89页、表3-表4</small></td><td><span class='badge badge-danger'>不可直接复刻（缺外部数据）</span></td><td>需外部接入CEPII-BACI贸易库、美国出口管制商品清单及CSMAR/CNRDS/上市公司年报财务与供应链库</td><td>招聘数据包提供了“上市公司行业”字段（CSRC行业名称），可供后续对接行业级贸易数据。</td></tr><tr><td>论文1（数量经济技术经济研究 2025）</td><td>微观与宏观控制变量</td><td><code>Size, Age, Roa, Tobin, Lev, Soe, Top1, Gjob, Wage, Robot, Digit, Open; Pgdp, Indus, Pop, Edu, Fin</code><br/><small>12个企业层面控制变量 + 5个城市层面控制变量（含ST/ST*及财务异常剔除）</small></td><td>涵盖企业规模、上市年限、盈利/成长/杠杆/所有制/股权集中度、就业增长率、工资、工业机器人、数字化指数、海外业务，以及城市人均GDP、三产占比、人口、教育支出、金融发展<br/><small class='muted'>出处：第84-85页</small></td><td><span class='badge badge-danger'>不可直接复刻（缺外部数据）</span></td><td>需外部接入CSMAR、CNRDS、Wind（含历年ST/*ST标识、工业机器人IFR渗透度、年报数字化词频）及EPS/城市统计公报</td><td>现有数据中的“股票简称”属于单时点快照而非逐年历史状态，执行ST/*ST剔除须对接CSMAR年度状态表。</td></tr><tr><td>论文2（世界经济 2025）</td><td>被解释变量</td><td><code>NT_it</code><br/><small>企业新质人才需求份额</small></td><td>企业新质人才招聘数量 / 企业招聘总量（先经O*NET-ISCO08-大典筛选非常规职业，再细化至《大典2022》89个小类职业，占449个小类的19.82%）<br/><small class='muted'>出处：第120-123、130-131页、表2</small></td><td><span class='badge badge-warn'>部分可构造（缺核心映射/算力）</span></td><td>1) 《大典2022》1639个标准职业描述文本；2) 论文在线附录中89个新质人才小类国标分类码完整清单（正文仅列举典型职业示例）；3) ChatGLM2-6B + SBERT全量语义匹配算力</td><td>实测2014-2022年原始记录7,348,619条、去重且含有效文本6,921,794条（职位描述有效率99.2%）；但2014年仅32条/8家非金融A股、2015年仅73条/22家，与论文2014年起算的面板及DID事前趋势窗口存在严重断档。全关系口径非金融A股企业-年面板为32,496个（仅上市公司本身口径为25,037个）。此外，招聘人数缺失或为0占比达47.8%，需以招聘岗位条数而非招聘人数汇总。</td></tr><tr><td>论文2（世界经济 2025）</td><td>异质性与技能方向变量（招聘侧）</td><td><code>高技术/高效能/高质量份额; Category_it; 数字技术三类份额</code><br/><small>三类新质人才份额、新增新质职业种类数对数、三类数字技术人才份额</small></td><td>高技术/高效能/高质量新质人才占比；较既往年份新增新质职业种类数取对数；数字技术创新型/融合型/技能改进型职业占比<br/><small class='muted'>出处：第134-136、140页、表3/表4/表7</small></td><td><span class='badge badge-warn'>部分可构造（缺核心映射/算力）</span></td><td>除《大典2022》与大模型分类外，缺在线附录中89个小类的三类细分标签及《大典2022》数字技术职业三类细分码表</td><td>Category_it涉及跨年新增职业计数，同样受2014-2015年严重断档影响。</td></tr><tr><td>论文2（世界经济 2025）</td><td>核心解释变量</td><td><code>Sanction_it, Sanction^j_it</code><br/><small>美国清单式制裁虚拟变量及6类分清单虚拟变量</small></td><td>涵盖UVL、EL、MEU、CCMC、NS-CMIC、SDN（含SDN 50%穿透规则），首次列入当年及之后=1，剔除中途移出清单企业<br/><small class='muted'>出处：第124、131-132、136页、表1、图1</small></td><td><span class='badge badge-danger'>不可直接复刻（缺外部数据）</span></td><td>需外部采集1997年以来美国各部门涉华制裁清单、联邦公报及SDN 50%股权穿透数据</td><td>无招聘数据直接支撑。</td></tr><tr><td>论文2（世界经济 2025）</td><td>机制/异质性/拓展变量（外部）</td><td><code>Revenue, Imprice, 技术密集型, OP-TFP, 供应链上下游, 宏观就业外推</code><br/><small>主营业务收入、受控物项进口均价、技术密集度、全要素生产率、前五大供应商/客户、人口普查就业</small></td><td>主营业务收入对数；《商业管制清单》3379种物项+CEPII-BACI进口均价对数；施新政等(2019)技术密集型；OP法TFP；上市公司前五大供应商/客户配对；人口普查与行业就业包络反推<br/><small class='muted'>出处：第133-141页、表3/表5/表6/表8</small></td><td><span class='badge badge-danger'>不可直接复刻（缺外部数据）</span></td><td>需外部接入CSMAR/Wind财务与供应链数据库、美国CCL 3379清单+CEPII-BACI贸易库及国家统计局人口普查/行业就业数据</td><td>无招聘数据直接支撑。</td></tr><tr><td>论文2（世界经济 2025）</td><td>微观与宏观控制变量</td><td><code>Size, Age, Roa, Tobin, Lev, Soe, Top1; Pgdp, Indus, Wage, Edu, Fin, Open</code><br/><small>7个企业层面控制变量 + 6个城市层面控制变量</small></td><td>企业规模、上市年限、ROA、TobinQ、资产负债率、国有控股、第一大股东持股；城市人均GDP、三产占比、城镇职工平均工资、教育支出占比、存贷款/GDP、货物进出口/GDP<br/><small class='muted'>出处：第131-132页</small></td><td><span class='badge badge-danger'>不可直接复刻（缺外部数据）</span></td><td>需外部接入CSMAR、Wind、CNRDS、EPS及各城市统计公报</td><td>论文2中Wage与Open为城市层面指标，与论文1中位于企业层面存在口径差异，后续补数时需分别构造。</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>五、工程化落地建议与补齐路线图</h2>
+    <ol>
+      <li><strong>明确样本窗口取舍：</strong>若继续使用本份马克数据网招聘数据包，应如实将主回归样本期调整为 <strong>2016–2022 年</strong>（剔除 2014–2015 残缺年份，并考虑纳入 2023–2025 年作拓展区间）；若需严格复现论文 2014–2022 年全窗口与更长事前趋势，须另行补充 2014–2015 年（及 2022 年其他主流平台）的原始招聘源数据（如论文2提及的 CnOpenData 招聘库）。</li>
+      <li><strong>获取缺失的标准职业字典与在线附录码表：</strong>下载《中华人民共和国职业分类大典（2022年版）》1,639 职业完整描述文本，并分别从《数量经济技术经济研究》与《世界经济》杂志官网获取两篇论文的在线附录（论文1附表3的五类职业映射、CET职业表；论文2的 89 个新质人才小类国标码表及数字技术三类码表）。</li>
+      <li><strong>低成本复刻两阶段大模型分类：</strong>实测 2014–2022 年 <strong>6,921,794 条</strong>去重有效文本中，跨公司跨年按 <code>(招聘岗位, 职位描述)</code> 全局去重后可压缩为 <strong>6,537,209 条</strong>唯一文本模板（压缩率 <strong>5.56%</strong>）。由于本机无 CUDA GPU，建议在云端 GPU 节点或批处理 API 上对唯一模板执行结构化摘要与 SBERT（<code>paraphrase-multilingual-mpnet-base-v2</code>）余弦相似度匹配，再回填至企业-年份面板。</li>
+      <li><strong>补齐外部面板数据库并完成样本裁剪：</strong>按 6 位补零股票代码 <code>code6</code> 与年份 <code>pub_year</code>，将本项目已生成的清洗面板底座 <code>outputs/firm_year_panel_2014_2022.parquet</code> 依次对接：① CSMAR 上市公司基本信息表（按 IPO 日期裁剪未上市年份、按年度表剔除真实 ST/*ST 与金融业）；② 美国涉华制裁清单（6类清单 + SDN 50% 穿透规则）；③ CSMAR/Wind/CNRDS 财务与供应链控制变量、EPS 城市宏观变量及 CEPII-BACI 贸易数据。</li>
+    </ol>
+  </section>
+
+  <footer>
+    由规范化审计工程 <code>recruitment_replication_audit</code> 自动生成 · 所有指标均来源于 DuckDB 100% 全量实测与两篇论文正文原文核验
+  </footer>
+</div>
+</body>
+</html>
